@@ -23,6 +23,8 @@ import com.redhat.rhn.manager.content.ubuntu.UbuntuErrataManager;
 import com.redhat.rhn.testing.TestUtils;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -110,6 +112,25 @@ class UbuntuErrataManagerTest {
                 "In general, a standard system update will make all the necessary changes.",
                 info.getAction().orElseGet(() -> fail("Action should not be empty"))
             )
+        );
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"null-cves.json", "missing-cves.json"})
+    void canConvertFromJsonUbuntuErrataWithNullCVEString(String jsonFile) throws Exception {
+        URL testFile = TestUtils.findTestData(jsonFile);
+        String json = Files.readString(Path.of(testFile.toURI()), StandardCharsets.UTF_8);
+        UbuntuErrataInfo info = UbuntuErrataManager.GSON.fromJson(json, UbuntuErrataInfo.class);
+
+        assertAll(
+                () -> assertEquals("8706-1", info.getId()),
+                // Ensure the missing cves is converted into am empty list
+                () -> assertEquals(List.of(), info.getCves()),
+                () -> assertEquals("zlib vulnerability", info.getTitle()),
+                () -> assertEquals(
+                        "In general, a standard system update will make all the necessary changes.",
+                        info.getAction().orElseGet(() -> fail("Action should not be empty"))
+                )
         );
     }
 
