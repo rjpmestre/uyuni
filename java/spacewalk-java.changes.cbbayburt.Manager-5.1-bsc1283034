@@ -1,0 +1,2 @@
+- Fix RBAC permissions for software channel subscribers and
+  managers pages (bsc#1283034)

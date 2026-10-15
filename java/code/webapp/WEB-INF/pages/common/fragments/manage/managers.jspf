@@ -4,11 +4,17 @@
 
 <bean:message key="channel.jsp.managers.message"/>
 
+<c:set var="canModify" value="${false}"/>
+<rhn:require acl="authorized_for(${writeNamespace}, W) or user_can_admin_channel()"
+             mixins="com.redhat.rhn.common.security.acl.ChannelAclHandler">
+    <c:set var="canModify" value="${true}"/>
+</rhn:require>
+
 <rl:listset name="managerSet">
 <rhn:csrf/>
 
 <div class="spacewalk-section-toolbar">
-    <c:if test="${is_custom}">
+    <c:if test="${is_custom and canModify}">
         <div class="action-button-wrapper">
             <html:submit styleClass="btn btn-default" property="dispatch">
                 <bean:message key="message.Update"/>
@@ -19,20 +25,20 @@
 </div>
 
 <rl:list>
-    <c:if test="${is_custom}">
+    <c:if test="${is_custom and canModify}">
         <rl:decorator name="SelectableDecorator"/>
     </c:if>
     <rl:decorator name="PageSizeDecorator"/>
 
     <c:if test='${not current.disabled}'>
-        <c:if test="${is_custom}">
+        <c:if test="${is_custom and canModify}">
             <rl:selectablecolumn value="${current.id}"
                                  selected="${current.selected}">
             </rl:selectablecolumn>
         </c:if>
-        <c:if test="${not is_custom}">
+        <c:if test="${not is_custom or not canModify}">
             <rl:column headertext="">
-                <input type="checkbox" disabled="1"/>
+                <input type="checkbox" disabled="1" ${is_custom and current.selected ? 'checked="1"' : ''} />
             </rl:column>
         </c:if>
     </c:if>

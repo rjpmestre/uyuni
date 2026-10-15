@@ -14,7 +14,10 @@
  */
 package com.redhat.rhn.frontend.action.channels;
 
+import static com.redhat.rhn.manager.user.UserManager.ensureRoleBasedAccess;
+
 import com.redhat.rhn.domain.access.AccessGroupFactory;
+import com.redhat.rhn.domain.access.Namespace;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.channel.ChannelFactory;
 import com.redhat.rhn.domain.user.User;
@@ -25,7 +28,6 @@ import com.redhat.rhn.frontend.struts.RhnAction;
 import com.redhat.rhn.frontend.struts.StrutsDelegate;
 import com.redhat.rhn.frontend.taglibs.list.helper.ListSessionSetHelper;
 import com.redhat.rhn.frontend.taglibs.list.helper.Listable;
-import com.redhat.rhn.frontend.xmlrpc.PermissionCheckFailureException;
 import com.redhat.rhn.manager.channel.ChannelManager;
 import com.redhat.rhn.manager.user.UserManager;
 
@@ -64,6 +66,9 @@ public class SubscribersAction extends RhnAction implements Listable<UserOvervie
              throw new BadParameterException("Invalid cid parameter:" + cid);
         }
 
+        String writeNamespace = "manage".equals(mapping.getParameter()) ?
+                "software.manage.subscribers" : "software.details.subscribers";
+        request.setAttribute("writeNamespace", writeNamespace);
         request.setAttribute("channel_name", currentChan.getName());
         request.setAttribute(RequestContext.CID, cid);
 
@@ -82,10 +87,9 @@ public class SubscribersAction extends RhnAction implements Listable<UserOvervie
         helper.execute();
 
         if (helper.isDispatched()) {
-            // make sure the user has enough rights to change channel managers
-            if (!(UserManager.verifyChannelAdmin(user, currentChan) ||
-                    user.isMemberOf(AccessGroupFactory.getChannelAdmin()))) {
-                  throw new PermissionCheckFailureException();
+            // make sure the user has enough rights to change channel subscribers
+            if (!UserManager.verifyChannelAdmin(user, currentChan)) {
+                ensureRoleBasedAccess(user, writeNamespace, Namespace.AccessMode.W);
             }
 
             long updated = 0;

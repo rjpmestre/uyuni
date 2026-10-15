@@ -20,7 +20,9 @@ import com.redhat.rhn.domain.access.AccessGroupFactory;
 import com.redhat.rhn.domain.access.Namespace;
 import com.redhat.rhn.domain.channel.Channel;
 import com.redhat.rhn.domain.channel.ChannelFactory;
+import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.domain.user.User;
+import com.redhat.rhn.domain.user.UserFactory;
 import com.redhat.rhn.frontend.action.common.BadParameterException;
 import com.redhat.rhn.frontend.dto.UserOverview;
 import com.redhat.rhn.frontend.struts.RequestContext;
@@ -28,7 +30,6 @@ import com.redhat.rhn.frontend.struts.RhnAction;
 import com.redhat.rhn.frontend.struts.StrutsDelegate;
 import com.redhat.rhn.frontend.taglibs.list.helper.ListSessionSetHelper;
 import com.redhat.rhn.frontend.taglibs.list.helper.Listable;
-import com.redhat.rhn.frontend.xmlrpc.PermissionCheckFailureException;
 import com.redhat.rhn.manager.channel.ChannelManager;
 import com.redhat.rhn.manager.user.UserManager;
 
@@ -67,6 +68,9 @@ public class ManagersSetupAction extends RhnAction implements Listable<UserOverv
              throw new BadParameterException("Invalid cid parameter:" + cid);
         }
 
+        String writeNamespace = "manage".equals(mapping.getParameter()) ?
+                "software.manage.managers" : "software.details.managers";
+        request.setAttribute("writeNamespace", writeNamespace);
         request.setAttribute("channel_name", currentChan.getName());
         request.setAttribute("is_custom", currentChan.isCustom());
         request.setAttribute(RequestContext.CID, cid);
@@ -82,39 +86,37 @@ public class ManagersSetupAction extends RhnAction implements Listable<UserOverv
                                                 user.getOrg(), currentChan)) {
             preselected.add(uid.toString());
         }
+        request.setAttribute("currentUserIsManager", preselected.contains(user.getId().toString()));
         helper.preSelect(preselected);
         helper.execute();
 
         if (helper.isDispatched()) {
-            // Make sure the operation is allowed by RBAC
-            ensureRoleBasedAccess(user, "software.details.managers", Namespace.AccessMode.W);
             // make sure the user has enough rights to change channel managers
-            if (!(UserManager.verifyChannelAdmin(user, currentChan) ||
-                    user.isMemberOf(AccessGroupFactory.getChannelAdmin()))) {
-                  throw new PermissionCheckFailureException();
+            if (!UserManager.verifyChannelAdmin(user, currentChan)) {
+                ensureRoleBasedAccess(user, writeNamespace, Namespace.AccessMode.W);
             }
 
             long updated = 0;
             // remove channel managers
             for (String valueIn : (Iterable<String>) helper.getRemovedKeys()) {
                 Long uid = Long.valueOf(valueIn);
-                if (!UserManager.isMemberOf(uid, AccessGroupFactory.getChannelAdmin())) {
+                if (!uid.equals(user.getId()) && !hasImplicitManageAccess(uid)) {
                     user.getOrg().removeChannelPermissions(uid, currentChan.getId(),
                             ChannelManager.QRY_ROLE_MANAGE);
+                    updated++;
                 }
-                updated++;
             }
 
             // add channel managers
             for (String oIn : (Iterable<String>) helper.getAddedKeys()) {
                 Long uid = Long.valueOf(oIn);
-                if (!UserManager.isMemberOf(uid, AccessGroupFactory.getChannelAdmin())) {
+                if (!hasImplicitManageAccess(uid)) {
                     user.getOrg().removeChannelPermissions(uid, currentChan.getId(),
                             ChannelManager.QRY_ROLE_MANAGE);
                     user.getOrg().resetChannelPermissions(uid, currentChan.getId(),
                             ChannelManager.QRY_ROLE_MANAGE);
+                    updated++;
                 }
-                updated++;
             }
             if (updated > 0) {
                 createSuccessMessage(request, "channels.managers.updated",
@@ -133,11 +135,20 @@ public class ManagersSetupAction extends RhnAction implements Listable<UserOverv
     @Override
     public List<UserOverview> getResult(RequestContext context) {
         User currentUser = context.getCurrentUser();
+        boolean currentUserIsManager = Boolean.TRUE.equals(context.getRequest().getAttribute("currentUserIsManager"));
         List<UserOverview> userList = UserManager.activeInOrg2(currentUser);
         for (UserOverview uo : userList) {
             uo.setSelectable(true);
-            uo.setDisabled(UserManager.isMemberOf(uo.getId(), AccessGroupFactory.getChannelAdmin()));
+            uo.setDisabled((currentUserIsManager && uo.getId().equals(currentUser.getId())) ||
+                    hasImplicitManageAccess(uo.getId()));
         }
         return userList;
+    }
+
+    private boolean hasImplicitManageAccess(Long userId) {
+        User user = UserFactory.lookupById(userId);
+        // Match the administrator memberships recognized by suseChannelUserRoleView.
+        return user.hasRole(RoleFactory.ORG_ADMIN) ||
+                user.getAccessGroups().contains(AccessGroupFactory.getChannelAdmin());
     }
 }

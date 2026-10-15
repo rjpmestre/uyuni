@@ -7026,45 +7026,45 @@
         input="/WEB-INF/pages/channels/manage/subscribers.jsp"
         type="com.redhat.rhn.frontend.action.channels.SubscribersAction"
         className="com.redhat.rhn.frontend.struts.RhnActionMapping">
-        <set-property property="acls" value="user_can_admin_channel();"/>
-        <set-property property="mixins"
-              value="com.redhat.rhn.common.security.acl.ChannelAclHandler"/>
+        <set-property property="acls" value="authorized_for(software.details.subscribers) or user_can_admin_channel()"/>
+        <set-property property="mixins" value="com.redhat.rhn.common.security.acl.ChannelAclHandler"/>
         <forward name="default" path="/WEB-INF/pages/channels/manage/subscribers.jsp" />
-        <forward name="submitted"
-                 path="/channels/Subscribers.do" redirect="true"/>
+        <forward name="submitted" path="/channels/Subscribers.do" redirect="true"/>
    </action>
 
    <action path="/channels/manage/Subscribers"
         scope="request"
         input="/WEB-INF/pages/channels/manage/subscribers_manage.jsp"
         type="com.redhat.rhn.frontend.action.channels.SubscribersAction"
-        className="com.redhat.rhn.frontend.struts.RhnActionMapping">
-        <set-property property="acls" value="user_can_admin_channel();"/>
-        <set-property property="mixins"
-              value="com.redhat.rhn.common.security.acl.ChannelAclHandler"/>
+        className="com.redhat.rhn.frontend.struts.RhnActionMapping"
+        parameter="manage">
+        <set-property property="acls" value="authorized_for(software.manage.subscribers) or user_can_admin_channel();"/>
+        <set-property property="mixins" value="com.redhat.rhn.common.security.acl.ChannelAclHandler"/>
         <forward name="default" path="/WEB-INF/pages/channels/manage/subscribers_manage.jsp" />
-        <forward name="submitted"
-                 path="/channels/manage/Subscribers.do" redirect="true"/>
+        <forward name="submitted" path="/channels/manage/Subscribers.do" redirect="true"/>
    </action>
 
    <action path="/channels/Managers"
-        scope="request"
-        input="/WEB-INF/pages/channels/manage/managers.jsp"
-        type="com.redhat.rhn.frontend.action.channels.ManagersSetupAction"
-        className="com.redhat.rhn.frontend.struts.RhnActionMapping">
-        <forward name="default" path="/WEB-INF/pages/channels/manage/managers.jsp" />
-        <forward name="submitted"
-                 path="/channels/Managers.do" redirect="true"/>
+       scope="request"
+       input="/WEB-INF/pages/channels/manage/managers.jsp"
+       type="com.redhat.rhn.frontend.action.channels.ManagersSetupAction"
+       className="com.redhat.rhn.frontend.struts.RhnActionMapping">
+       <set-property property="acls" value="authorized_for(software.details.managers) or user_can_admin_channel();"/>
+       <set-property property="mixins" value="com.redhat.rhn.common.security.acl.ChannelAclHandler"/>
+       <forward name="default" path="/WEB-INF/pages/channels/manage/managers.jsp" />
+       <forward name="submitted" path="/channels/Managers.do" redirect="true"/>
    </action>
 
    <action path="/channels/manage/Managers"
         scope="request"
         input="/WEB-INF/pages/channels/manage/managers_edit.jsp"
         type="com.redhat.rhn.frontend.action.channels.ManagersSetupAction"
-        className="com.redhat.rhn.frontend.struts.RhnActionMapping">
+        className="com.redhat.rhn.frontend.struts.RhnActionMapping"
+        parameter="manage">
+        <set-property property="acls" value="authorized_for(software.manage.managers) or user_can_admin_channel();"/>
+        <set-property property="mixins" value="com.redhat.rhn.common.security.acl.ChannelAclHandler"/>
         <forward name="default" path="/WEB-INF/pages/channels/manage/managers_edit.jsp" />
-        <forward name="submitted"
-                 path="/channels/manage/Managers.do" redirect="true"/>
+        <forward name="submitted" path="/channels/manage/Managers.do" redirect="true"/>
    </action>
 
      <action path="/channels/ChannelSubscribers"
