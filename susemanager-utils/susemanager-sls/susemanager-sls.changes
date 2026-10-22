@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Oct 22 10:23:10 CEST 2026 - antonio.garofalo@suse.com
+
+- version 5.1.28-0
+  * Allow OS image templates to have just two numbers as a version
+    (bsc#1263994)
+
+-------------------------------------------------------------------
 Wed Sep 30 09:11:19 CEST 2026 - antonio.garofalo@suse.com
 
 - version 5.1.27-0
