@@ -68,8 +68,8 @@ install -p -D -m 755 configure-tftpsync.sh  %{buildroot}%{_sbindir}/configure-tf
 
 %if 0%{?suse_version}
 %if 0%{?build_py3}
-%py3_compile %{buildroot}/
-%py3_compile -O %{buildroot}/
+python3 -m compileall -q -d / %{buildroot}/
+python3 -O -m compileall -q -d / %{buildroot}/
 %else
 %py_compile %{buildroot}/
 %py_compile -O %{buildroot}/
