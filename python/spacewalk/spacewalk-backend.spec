@@ -272,7 +272,8 @@ sed -i 's/@HTTPD_GROUP@/%{apache_group}/' %{buildroot}%{_sysconfdir}/logrotate.d
 sed -i 's/@HTTPD_USER@/%{apache_user}/' %{buildroot}%{_sysconfdir}/logrotate.d/spacewalk-backend-*
 
 %if 0%{?suse_version}
-%py3_compile -O %{buildroot}/%{python3rhnroot}
+python3 -m compileall -q -d %{python3rhnroot} %{buildroot}/%{python3rhnroot}
+python3 -O -m compileall -q -d %{python3rhnroot} %{buildroot}/%{python3rhnroot}
 %fdupes %{buildroot}/%{python3rhnroot}
 %endif
 

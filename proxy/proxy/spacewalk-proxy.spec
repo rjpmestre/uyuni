@@ -233,7 +233,8 @@ ln -sf rhn-proxy %{buildroot}%{_sbindir}/spacewalk-proxy
 
 pushd %{buildroot}
 %if 0%{?suse_version}
-%py3_compile -O %{buildroot}
+python3 -m compileall -q -d / %{buildroot}
+python3 -O -m compileall -q -d / %{buildroot}
 %else
 %{py_byte_compile} %{python3} %{buildroot}
 %endif
