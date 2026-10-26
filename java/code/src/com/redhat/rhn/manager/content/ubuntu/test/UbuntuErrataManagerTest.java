@@ -17,17 +17,21 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import com.redhat.rhn.domain.product.Tuple3;
 import com.redhat.rhn.manager.content.ubuntu.Entry;
 import com.redhat.rhn.manager.content.ubuntu.UbuntuErrataInfo;
 import com.redhat.rhn.manager.content.ubuntu.UbuntuErrataManager;
 import com.redhat.rhn.testing.TestUtils;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -40,12 +44,8 @@ class UbuntuErrataManagerTest {
         String json = Files.readString(Path.of(testFile.toURI()), StandardCharsets.UTF_8);
         UbuntuErrataInfo info = UbuntuErrataManager.GSON.fromJson(json, UbuntuErrataInfo.class);
 
-        Map<String, UbuntuErrataInfo> errataInfos = Map.of("8678-2", info);
         Set<String> packageNames = Set.of("libssl1.0.0", "libssl1.1", "openssl", "openssl1.0");
-
-        Entry entry = assertDoesNotThrow(() -> UbuntuErrataManager.parseUbuntuErrata(errataInfos, packageNames))
-            .reduce((a, b) -> fail("More than one element in the parsed entries stream"))
-            .orElseGet(() -> fail("No entries in the parsed stream"));
+        Entry entry = assertDoesNotThrow(() -> extractProcessedEntry("8678-2", info, packageNames));
 
         assertAll(
             () -> assertEquals("8678-2", entry.getId()),
@@ -113,18 +113,33 @@ class UbuntuErrataManagerTest {
         );
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"null-cves.json", "missing-cves.json"})
+    void canConvertFromJsonUbuntuErrataWithNullCVEString(String jsonFile) throws Exception {
+        URL testFile = TestUtils.findTestData(jsonFile);
+        String json = Files.readString(Path.of(testFile.toURI()), StandardCharsets.UTF_8);
+        UbuntuErrataInfo info = UbuntuErrataManager.GSON.fromJson(json, UbuntuErrataInfo.class);
+
+        assertAll(
+                () -> assertEquals("8706-1", info.getId()),
+                // Ensure the missing cves is converted into am empty list
+                () -> assertEquals(List.of(), info.getCves()),
+                () -> assertEquals("zlib vulnerability", info.getTitle()),
+                () -> assertEquals(
+                        "In general, a standard system update will make all the necessary changes.",
+                        info.getAction().orElseGet(() -> fail("Action should not be empty"))
+                )
+        );
+    }
+
     @Test
     void canParseErrataWithoutId() throws Exception {
         URL testFile = TestUtils.findTestData("missing-id.json");
         String json = Files.readString(Path.of(testFile.toURI()), StandardCharsets.UTF_8);
         UbuntuErrataInfo info = UbuntuErrataManager.GSON.fromJson(json, UbuntuErrataInfo.class);
 
-        Map<String, UbuntuErrataInfo> errataInfos = Map.of("id-from-map", info);
         Set<String> packageNames = Set.of("libssl1.0.0", "libssl1.1", "openssl", "openssl1.0");
-
-        Entry entry = assertDoesNotThrow(() -> UbuntuErrataManager.parseUbuntuErrata(errataInfos, packageNames))
-            .reduce((a, b) -> fail("More than one element in the parsed entries stream"))
-            .orElseGet(() -> fail("No entries in the parsed stream"));
+        Entry entry = assertDoesNotThrow(() -> extractProcessedEntry("id-from-map", info, packageNames));
 
         assertNull(info.getId());
         assertEquals("id-from-map", entry.getId());
@@ -136,14 +151,79 @@ class UbuntuErrataManagerTest {
         String json = Files.readString(Path.of(testFile.toURI()), StandardCharsets.UTF_8);
         UbuntuErrataInfo info = UbuntuErrataManager.GSON.fromJson(json, UbuntuErrataInfo.class);
 
-        Map<String, UbuntuErrataInfo> errataInfos = Map.of("8678-2", info);
         Set<String> packageNames = Set.of("libssl1.0.0", "libssl1.1", "openssl", "openssl1.0");
-
-        Entry entry = assertDoesNotThrow(() -> UbuntuErrataManager.parseUbuntuErrata(errataInfos, packageNames))
-            .reduce((a, b) -> fail("More than one element in the parsed entries stream"))
-            .orElseGet(() -> fail("No entries in the parsed stream"));
+        Entry entry = assertDoesNotThrow(() -> extractProcessedEntry("8678-2", info, packageNames));
 
         assertTrue(info.getDescription().length() > 4000);
         assertEquals(4000, entry.getDescription().length());
+    }
+
+    @Test
+    void canParsePackagesFromErrata() throws Exception {
+        URL testFile = TestUtils.findTestData("vorbis.json");
+        String json = Files.readString(Path.of(testFile.toURI()), StandardCharsets.UTF_8);
+        UbuntuErrataInfo info = UbuntuErrataManager.GSON.fromJson(json, UbuntuErrataInfo.class);
+
+        Set<String> packageNames = Set.of("libvorbis0a", "libvorbisfile3", "libvorbisenc2", "libvorbis-dev");
+        Entry entry = assertDoesNotThrow(() -> extractProcessedEntry("3604-1", info, packageNames));
+
+        // Check that the packages and the architectures are converted correctly into tuples
+        assertEquals(
+            Set.of(
+                // Trusty
+                new Tuple3<>("libvorbis0a", "1.3.2-1.3ubuntu1.2",
+                    List.of("amd64", "ppc64el", "powerpc", "i386", "armhf", "arm64")),
+                new Tuple3<>("libvorbisfile3", "1.3.2-1.3ubuntu1.2",
+                    List.of("amd64", "ppc64el", "powerpc", "i386", "armhf", "arm64")),
+                new Tuple3<>("libvorbisenc2", "1.3.2-1.3ubuntu1.2",
+                    List.of("amd64", "ppc64el", "powerpc", "i386", "armhf", "arm64")),
+                new Tuple3<>("libvorbis-dev", "1.3.2-1.3ubuntu1.2",
+                    List.of("amd64", "ppc64el", "powerpc", "i386", "armhf", "arm64")),
+
+                // Artful
+                new Tuple3<>("libvorbis0a", "1.3.5-4ubuntu0.2",
+                    List.of("amd64", "s390x", "ppc64el", "i386", "armhf", "arm64")),
+
+                // Xenial
+                new Tuple3<>("libvorbis0a", "1.3.5-3ubuntu0.2",
+                    List.of("amd64", "ppc64el", "s390x", "powerpc", "i386", "armhf", "arm64")),
+                new Tuple3<>("libvorbisfile3", "1.3.5-3ubuntu0.2",
+                    List.of("amd64", "ppc64el", "s390x", "powerpc", "i386", "armhf", "arm64")),
+                new Tuple3<>("libvorbisenc2", "1.3.5-3ubuntu0.2",
+                    List.of("amd64", "ppc64el", "s390x", "powerpc", "i386", "armhf", "arm64")),
+                new Tuple3<>("libvorbis-dev", "1.3.5-3ubuntu0.2",
+                    List.of("amd64", "ppc64el", "s390x", "powerpc", "i386", "armhf", "arm64"))
+
+            ),
+            new HashSet<>(entry.getPackages())
+        );
+    }
+
+    @Test
+    void usesBinariesFieldWhenAllBinariesIsNotPresent() throws Exception {
+        URL testFile = TestUtils.findTestData("missing-allbinaries.json");
+        String json = Files.readString(Path.of(testFile.toURI()), StandardCharsets.UTF_8);
+        UbuntuErrataInfo info = UbuntuErrataManager.GSON.fromJson(json, UbuntuErrataInfo.class);
+
+        Set<String> packageNames = Set.of("libvorbis0a", "libvorbisfile3", "libvorbisenc2", "libvorbis-dev");
+        Entry entry = assertDoesNotThrow(() -> extractProcessedEntry("3604-1", info, packageNames));
+
+        // Check that the packages are taken from the binaries field
+        assertEquals(
+            List.of(
+                // Artful
+                new Tuple3<>("libvorbis0a", "1.3.5-4ubuntu0.2",
+                    List.of("amd64", "s390x", "ppc64el", "i386", "armhf", "arm64"))
+            ),
+            entry.getPackages()
+        );
+    }
+
+    private static Entry extractProcessedEntry(String errataId, UbuntuErrataInfo info, Set<String> packageNames) {
+        return UbuntuErrataManager.parseUbuntuErrata(Map.of(errataId, info), packageNames)
+                .reduce((a, b) -> {
+                    throw new IllegalArgumentException("More than one element in the parsed entries stream");
+                })
+                .orElseThrow(() -> new IllegalStateException("No entries in the parsed stream"));
     }
 }

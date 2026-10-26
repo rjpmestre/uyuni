@@ -1,0 +1,2 @@
+- Prefer the field allbinaries over binaries when present in an
+  Ubuntu erratum (bsc#1280946)

@@ -33,7 +33,7 @@ import com.redhat.rhn.manager.content.MgrSyncUtils;
 import com.redhat.rhn.manager.errata.ErrataManager;
 
 import com.suse.manager.reactor.utils.OptionalTypeAdapterFactory;
-import com.suse.utils.gson.StringOrArrayAdapter;
+import com.suse.salt.netapi.parser.XorTypeAdapterFactory;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -87,7 +87,7 @@ public class UbuntuErrataManager {
      */
     public static final Gson GSON = new GsonBuilder()
             .registerTypeAdapterFactory(new OptionalTypeAdapterFactory())
-            .registerTypeAdapter(new TypeToken<List<String>>() { }.getType(), new StringOrArrayAdapter())
+            .registerTypeAdapterFactory(new XorTypeAdapterFactory())
             .registerTypeAdapter(Instant.class, new TypeAdapter<Instant>() {
                 @Override
                 public void write(JsonWriter jsonWriter, Instant instant) {
@@ -195,12 +195,12 @@ public class UbuntuErrataManager {
 
             List<Tuple3<String, String, List<String>>> packageData = ubuntuErrataInfo.getReleases().entrySet().stream()
                     .flatMap(release ->
-                            release.getValue().getBinaries().entrySet().stream().flatMap(binary -> {
+                            release.getValue().getPackageMap().entrySet().stream().flatMap(binary -> {
                                 String name = binary.getKey();
                                 if (!packageNames.contains(name)) {
                                     return Stream.empty();
                                 }
-                                String version = binary.getValue().getVersion();
+                                String version = binary.getValue();
 
                                 List<String> archs = release.getValue().getArchs()
                                         .entrySet()
