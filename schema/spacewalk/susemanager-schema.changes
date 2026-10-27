@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Fri Oct 23 14:18:18 CEST 2026 - antonio.garofalo@suse.com
+
+- version 5.1.22-0
+  * Fix planner estimates for package files, provides and changelogs
+    to avoid slow parallel queries during repodata generation
+    (bsc#1286091)
+
+-------------------------------------------------------------------
 Wed Sep 30 09:10:03 CEST 2026 - antonio.garofalo@suse.com
 
 - version 5.1.21-0

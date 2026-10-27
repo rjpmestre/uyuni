@@ -20,7 +20,7 @@
 %{!?python3_sitelib: %global python3_sitelib %(%{__python3} -c "from distutils.sysconfig import get_python_lib; print(get_python_lib())")}
 
 Name:           spacewalk-proxy
-Version:        5.1.8
+Version:        5.1.9
 Release:        0
 Summary:        Spacewalk Proxy Server
 License:        GPL-2.0-only
@@ -233,7 +233,8 @@ ln -sf rhn-proxy %{buildroot}%{_sbindir}/spacewalk-proxy
 
 pushd %{buildroot}
 %if 0%{?suse_version}
-%py3_compile -O %{buildroot}
+python3 -m compileall -q -d / %{buildroot}
+python3 -O -m compileall -q -d / %{buildroot}
 %else
 %{py_byte_compile} %{python3} %{buildroot}
 %endif
