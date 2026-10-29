@@ -1140,15 +1140,15 @@ CHANNEL_TO_SYNC_BY_OS_PRODUCT_VERSION = {
         managertools-el8-pool-x86_64
         managertools-el8-updates-x86_64
       ],
-    'leap16.1-aarch64' =>
+    'leap16.1-aarch64' => # CHECKED
       %w[
         opensuse-leap-16.1-aarch64
-        multi-linux-managertools-sle-16-aarch64-opensuse-16.0
+        multi-linux-managertools-sle-16-aarch64-opensuse-16.1
       ],
-    'leap16.1-ppc64le' =>
+    'leap16.1-ppc64le' => # CHECKED
       %w[
         opensuse-leap-16.1-ppc64le
-        multi-linux-managertools-sle-16-ppc64le-opensuse-16.0
+        multi-linux-managertools-sle-16-ppc64le-opensuse-16.1
       ],
     'sle-micro-5.3' => # CHECKED
       %w[
@@ -1674,9 +1674,9 @@ TIMEOUT_BY_CHANNEL_NAME = {
   'managertools-ubuntu2204-updates-amd64' => 60,
   'managertools-ubuntu2404-updates-amd64' => 60,
   'managertools-ubuntu2604-updates-amd64' => 60,
-  'multi-linux-managertools-sle-16-aarch64-opensuse-16.0' => 60,
+  'multi-linux-managertools-sle-16-aarch64-opensuse-16.1' => 60,
   'multi-linux-managertools-sle-16-aarch64' => 60,
-  'multi-linux-managertools-sle-16-ppc64le-opensuse-16.0' => 60,
+  'multi-linux-managertools-sle-16-ppc64le-opensuse-16.1' => 60,
   'multi-linux-managertools-sle-16-x86_64' => 60,
   'multi-linux-managertools-sle-16-x86_64-6.2' => 60,
   'multi-linux-managertools-sle-16-x86_64-sles-16.1' => 60,
