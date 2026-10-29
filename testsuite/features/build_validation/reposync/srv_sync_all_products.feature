@@ -453,7 +453,7 @@ Feature: Synchronize products in the products page of the Setup Wizard
     When I click the Add Product button
     And I wait until I see "Selected channels/products were scheduled successfully for syncing." text
     And I wait until I see "SUSE Linux Enterprise Server 16.1 aarch64" product has been added
-    And I wait until all synchronized channels for "sles16-aarch64" have finished
+    And I wait until all synchronized channels for "leap16.1-aarch64" have finished
 
 @uyuni
 @opensuse161arm_minion
