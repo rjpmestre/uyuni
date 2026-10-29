@@ -103,6 +103,20 @@ Feature: Sanity checks
     And "sles15sp7_sshminion" should communicate with the server using public interface
     And the clock from "sles15sp7_sshminion" should be exact
 
+@sles160_minion
+  Scenario: The SLES 16.0 minion is healthy
+    Then "sles160_minion" should have a FQDN
+    And reverse resolution should work for "sles160_minion"
+    And "sles160_minion" should communicate with the server using public interface
+    And the clock from "sles160_minion" should be exact
+
+@sles160_sshminion
+  Scenario: The SLES 16.0 Salt SSH minion is healthy
+    Then "sles160_sshminion" should have a FQDN
+    And reverse resolution should work for "sles160_sshminion"
+    And "sles160_sshminion" should communicate with the server using public interface
+    And the clock from "sles160_sshminion" should be exact
+
 @slemicro53_minion
   Scenario: The SLE Micro 5.3 minion is healthy
     Then "slemicro53_minion" should have a FQDN
@@ -172,6 +186,20 @@ Feature: Sanity checks
     And reverse resolution should work for "slmicro61_sshminion"
     And "slmicro61_sshminion" should communicate with the server using public interface
     And the clock from "slmicro61_sshminion" should be exact
+
+@slmicro62_minion
+  Scenario: The SL Micro 6.2 minion is healthy
+    Then "slmicro62_minion" should have a FQDN
+    And reverse resolution should work for "slmicro62_minion"
+    And "slmicro62_minion" should communicate with the server using public interface
+    And the clock from "slmicro62_minion" should be exact
+
+@slmicro62_sshminion
+  Scenario: The SL Micro 6.2 SSH minion is healthy
+    Then "slmicro62_sshminion" should have a FQDN
+    And reverse resolution should work for "slmicro62_sshminion"
+    And "slmicro62_sshminion" should communicate with the server using public interface
+    And the clock from "slmicro62_sshminion" should be exact
 
 @alma8_minion
   Scenario: The Alma 8 Salt minion is healthy
