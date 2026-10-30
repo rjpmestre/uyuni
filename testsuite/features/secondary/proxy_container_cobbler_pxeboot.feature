@@ -76,35 +76,40 @@ Feature: PXE boot a terminal with Cobbler and containerized proxy
 
 # Workaround to ssh the pxeboot minions through different interfaces for each product,
 #  maybe in the future we can rename the interfaces directly in sumaform
-@uyuni
+@uyuni @pxeboot_bootstrap
   Scenario: PXE boot the PXE boot minion
     When I set the default PXE menu entry to the target profile on the "server"
     And I reboot the Cobbler terminal "pxeboot_minion" through the interface "ens4"
     And I wait for "60" seconds
     And I set the default PXE menu entry to the local boot on the "server"
-    And I wait at most 1200 seconds until Salt master sees "pxeboot_minion" as "unaccepted"
+    # Observed: the key shows up well within 600 seconds; the former 1200 was about 2.7 times too long
+    And I wait at most 600 seconds until Salt master sees "pxeboot_minion" as "unaccepted"
     And I accept "pxeboot_minion" key in the Salt master
 
-@susemanager
+@susemanager @pxeboot_bootstrap
   Scenario: PXE boot the PXE boot minion
     When I set the default PXE menu entry to the target profile on the "server"
     And I reboot the Cobbler terminal "pxeboot_minion" through the interface "eth1"
     And I wait for "60" seconds
     And I set the default PXE menu entry to the local boot on the "server"
-    And I wait at most 1200 seconds until Salt master sees "pxeboot_minion" as "unaccepted"
+    # Observed: the key shows up well within 600 seconds; the former 1200 was about 2.7 times too long
+    And I wait at most 600 seconds until Salt master sees "pxeboot_minion" as "unaccepted"
     And I accept "pxeboot_minion" key in the Salt master
 
+  @pxeboot_needs_minion
   Scenario: Assure the PXE boot minion is onboarded
     Given I am on the Systems page
     When I wait until I see the name of "pxeboot_minion", refreshing the page
     And I wait until onboarding is completed for "pxeboot_minion"
     Then "pxeboot_minion" should have been reformatted
 
+  @pxeboot_needs_minion
   Scenario: Check connection from PXE boot minion to the proxy
     When I follow "Details" in the content area
     And I follow "Connection" in the content area
     Then I should see a "proxy.example.org" text
 
+  @pxeboot_needs_minion
   Scenario: Install a package on the PXE boot minion
     When I install the GPG key of the test packages repository on the PXE boot minion
     And I follow "Software" in the content area
