@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 15:54+0200\n"
+"POT-Creation-Date: 2026-11-01 12:02+0100\n"
 "PO-Revision-Date: 2025-06-17 07:59+0000\n"
 "Last-Translator: Seeun Lee <selee@e4net.net>\n"
 "Language-Team: Korean <https://l10n.opensuse.org/projects/uyuni/spacecmd/ko/>\n"
@@ -320,10 +320,10 @@ msgid "System Groups"
 msgstr "시스템 그룹"
 
 #: ../src/spacecmd/activationkey.py:994 ../src/spacecmd/package.py:206
-#: ../src/spacecmd/package.py:264 ../src/spacecmd/softwarechannel.py:1375
-#: ../src/spacecmd/softwarechannel.py:1481
-#: ../src/spacecmd/softwarechannel.py:1563
-#: ../src/spacecmd/softwarechannel.py:1817
+#: ../src/spacecmd/package.py:264 ../src/spacecmd/softwarechannel.py:1381
+#: ../src/spacecmd/softwarechannel.py:1487
+#: ../src/spacecmd/softwarechannel.py:1569
+#: ../src/spacecmd/softwarechannel.py:1823
 msgid "Packages"
 msgstr "패키지"
 
@@ -1111,7 +1111,7 @@ msgid "Select:"
 msgstr "선택:"
 
 #: ../src/spacecmd/configchannel.py:821 ../src/spacecmd/configchannel.py:934
-#: ../src/spacecmd/softwarechannel.py:1359
+#: ../src/spacecmd/softwarechannel.py:1365
 #, python-format
 msgid "%s is not a valid channel"
 msgstr "%s은(는) 유효한 채널이 아닙니다."
@@ -3932,7 +3932,7 @@ msgid "No packages found to remove"
 msgstr "제거할 패키지를 찾지 못함"
 
 #: ../src/spacecmd/package.py:210 ../src/spacecmd/package.py:268
-#: ../src/spacecmd/softwarechannel.py:1567 ../src/spacecmd/system.py:999
+#: ../src/spacecmd/softwarechannel.py:1573 ../src/spacecmd/system.py:999
 msgid "Remove these packages [y/N]:"
 msgstr "이 패키지 제거 [y/N]:"
 
@@ -5033,7 +5033,7 @@ msgid "softwarechannel_listchildchannels: List child software channels"
 msgstr "softwarechannel_listchildchannels: 하위 소프트웨어 채널 나열"
 
 #: ../src/spacecmd/softwarechannel.py:178
-#: ../src/spacecmd/softwarechannel.py:2731
+#: ../src/spacecmd/softwarechannel.py:2737
 msgid "usage:"
 msgstr "사용법:"
 
@@ -5390,7 +5390,7 @@ msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:775
 #: ../src/spacecmd/softwarechannel.py:907
-#: ../src/spacecmd/softwarechannel.py:1077
+#: ../src/spacecmd/softwarechannel.py:1080
 msgid "Channel Label:"
 msgstr "채널 레이블:"
 
@@ -5420,8 +5420,8 @@ msgstr "새 GPG URL(변경하지 않으려면 비워둠)"
 
 #: ../src/spacecmd/softwarechannel.py:808
 #: ../src/spacecmd/softwarechannel.py:936
-#: ../src/spacecmd/softwarechannel.py:1090
-#: ../src/spacecmd/softwarechannel.py:1179
+#: ../src/spacecmd/softwarechannel.py:1093
+#: ../src/spacecmd/softwarechannel.py:1185
 msgid "GPG URL:"
 msgstr "GPG URL:"
 
@@ -5431,8 +5431,8 @@ msgstr "새 GPG ID(변경하지 않으려면 비워둠)"
 
 #: ../src/spacecmd/softwarechannel.py:814
 #: ../src/spacecmd/softwarechannel.py:942
-#: ../src/spacecmd/softwarechannel.py:1091
-#: ../src/spacecmd/softwarechannel.py:1180
+#: ../src/spacecmd/softwarechannel.py:1094
+#: ../src/spacecmd/softwarechannel.py:1186
 msgid "GPG ID:"
 msgstr "GPG ID:"
 
@@ -5442,8 +5442,8 @@ msgstr "새 GPG 지문(변경하지 않으려면 비워둠)"
 
 #: ../src/spacecmd/softwarechannel.py:820
 #: ../src/spacecmd/softwarechannel.py:948
-#: ../src/spacecmd/softwarechannel.py:1092
-#: ../src/spacecmd/softwarechannel.py:1181
+#: ../src/spacecmd/softwarechannel.py:1095
+#: ../src/spacecmd/softwarechannel.py:1187
 msgid "GPG Fingerprint:"
 msgstr "GPG 지문:"
 
@@ -5452,8 +5452,8 @@ msgid "Disable GPG CHECK (blank to keep unchanged)"
 msgstr "GPG 확인 비활성화(변경하지 않으려면 비워둠)"
 
 #: ../src/spacecmd/softwarechannel.py:826
-#: ../src/spacecmd/softwarechannel.py:1093
-#: ../src/spacecmd/softwarechannel.py:1182
+#: ../src/spacecmd/softwarechannel.py:1096
+#: ../src/spacecmd/softwarechannel.py:1188
 msgid "Disable GPG Check [yes/no]? "
 msgstr "GPG 확인을 비활성화시겠습니까? [yes/no] "
 
@@ -5501,7 +5501,7 @@ msgstr ""
 "  -g DISABLE_GPG_CHECK"
 
 #: ../src/spacecmd/softwarechannel.py:906
-#: ../src/spacecmd/softwarechannel.py:1076
+#: ../src/spacecmd/softwarechannel.py:1079
 msgid "Channel Name:"
 msgstr "채널 이름:"
 
@@ -5510,7 +5510,7 @@ msgid "Channel Summary:"
 msgstr "채널 요약:"
 
 #: ../src/spacecmd/softwarechannel.py:916
-#: ../src/spacecmd/softwarechannel.py:1084
+#: ../src/spacecmd/softwarechannel.py:1087
 msgid "Select Parent [blank to create a base channel]:"
 msgstr "상위 선택 [기본 채널을 생성하려면 비워둠]:"
 
@@ -5543,12 +5543,12 @@ msgid "Disable GPG Check [y/N]? "
 msgstr "GPG 확인을 비활성화하시겠습니까? [y/N] "
 
 #: ../src/spacecmd/softwarechannel.py:1006
-#: ../src/spacecmd/softwarechannel.py:1104
+#: ../src/spacecmd/softwarechannel.py:1107
 msgid "A channel name is required"
 msgstr "채널 이름은 필수입니다."
 
 #: ../src/spacecmd/softwarechannel.py:1010
-#: ../src/spacecmd/softwarechannel.py:1108
+#: ../src/spacecmd/softwarechannel.py:1111
 msgid "A channel label is required"
 msgstr "채널 레이블은 필수입니다."
 
@@ -5567,6 +5567,13 @@ msgid "softwarechannel_clone: Clone a software channel"
 msgstr "softwarechannel_clone: 소프트웨어 채널 복제"
 
 #: ../src/spacecmd/softwarechannel.py:1036
+#: ../src/spacecmd/softwarechannel.py:1141
+msgid ""
+"Patches already cloned in the organization are reused as they are, so\n"
+"changes to the original patches since then, are not included."
+msgstr ""
+
+#: ../src/spacecmd/softwarechannel.py:1039
 msgid ""
 "usage: softwarechannel_clone [options])\n"
 "\n"
@@ -5600,45 +5607,45 @@ msgstr ""
 "  --regex/-x \"s/foo/bar\" : 선택 사항 정규식 대체,\n"
 "        클론 이름 및 레이블에서 foo를 bar로 대체"
 
-#: ../src/spacecmd/softwarechannel.py:1071
-#: ../src/spacecmd/softwarechannel.py:1171
+#: ../src/spacecmd/softwarechannel.py:1074
+#: ../src/spacecmd/softwarechannel.py:1177
 msgid "Source Channels:"
 msgstr "소스 채널:"
 
-#: ../src/spacecmd/softwarechannel.py:1075
-#: ../src/spacecmd/softwarechannel.py:1174
+#: ../src/spacecmd/softwarechannel.py:1078
+#: ../src/spacecmd/softwarechannel.py:1180
 msgid "Select source channel:"
 msgstr "소스 채널 선택:"
 
-#: ../src/spacecmd/softwarechannel.py:1079
+#: ../src/spacecmd/softwarechannel.py:1082
 msgid "Base Channels:"
 msgstr "기본 채널:"
 
-#: ../src/spacecmd/softwarechannel.py:1087
-#: ../src/spacecmd/softwarechannel.py:1177
+#: ../src/spacecmd/softwarechannel.py:1090
+#: ../src/spacecmd/softwarechannel.py:1183
 msgid "Copy source channel GPG details? [y/N]:"
 msgstr "소스 채널 GPG 세부 사항을 복사하시겠습니까? [y/N]:"
 
-#: ../src/spacecmd/softwarechannel.py:1096
-#: ../src/spacecmd/softwarechannel.py:1185
+#: ../src/spacecmd/softwarechannel.py:1099
+#: ../src/spacecmd/softwarechannel.py:1191
 msgid "Original State (No Errata) [y/N]:"
 msgstr "원본 상태(오류 없음) [y/N]:"
 
-#: ../src/spacecmd/softwarechannel.py:1100
-#: ../src/spacecmd/softwarechannel.py:1188
+#: ../src/spacecmd/softwarechannel.py:1103
+#: ../src/spacecmd/softwarechannel.py:1194
 msgid "A source channel is required"
 msgstr "소스 채널은 필수입니다."
 
-#: ../src/spacecmd/softwarechannel.py:1121
-#: ../src/spacecmd/softwarechannel.py:1199
+#: ../src/spacecmd/softwarechannel.py:1124
+#: ../src/spacecmd/softwarechannel.py:1205
 msgid "Only [yes/no] values are acceptable for --disable-gpg-check"
 msgstr "--disable-gpg-check에는 [yes/no] 값만 사용할 수 있음"
 
-#: ../src/spacecmd/softwarechannel.py:1137
+#: ../src/spacecmd/softwarechannel.py:1140
 msgid "softwarechannel_clonetree: Clone a software channel and its child channels"
 msgstr "softwarechannel_clonetree: 소프트웨어 채널 및 하위 채널 복제"
 
-#: ../src/spacecmd/softwarechannel.py:1138
+#: ../src/spacecmd/softwarechannel.py:1144
 msgid ""
 "usage: softwarechannel_clonetree [options])\n"
 "             e.g    softwarechannel_clonetree foobasechannel -p \"my_\"\n"
@@ -5674,203 +5681,203 @@ msgstr ""
 "  --regex/-x \"s/foo/bar\" : 선택 사항 정규식 대체,\n"
 "        클론 이름, 레이블 및 설명에서 foo를 bar로 대체"
 
-#: ../src/spacecmd/softwarechannel.py:1175
+#: ../src/spacecmd/softwarechannel.py:1181
 msgid "Prefix:"
 msgstr "접두어:"
 
-#: ../src/spacecmd/softwarechannel.py:1192
+#: ../src/spacecmd/softwarechannel.py:1198
 msgid "A prefix or regex is required"
 msgstr "접두어 또는 정규식은 필수입니다."
 
-#: ../src/spacecmd/softwarechannel.py:1204
-#: ../src/spacecmd/softwarechannel.py:1989
-#: ../src/spacecmd/softwarechannel.py:2029
+#: ../src/spacecmd/softwarechannel.py:1210
+#: ../src/spacecmd/softwarechannel.py:1995
+#: ../src/spacecmd/softwarechannel.py:2035
 msgid "Channel does not exist or is not a base channel!"
 msgstr "채널이 없거나 기본 채널이 아닙니다!"
 
 #. Shouldn't ever get here due to earlier checks
-#: ../src/spacecmd/softwarechannel.py:1231
+#: ../src/spacecmd/softwarechannel.py:1237
 msgid "called without prefix or regex option!"
 msgstr "접두어 또는 정규식 옵션을 사용하지 않고 호출되었습니다!"
 
-#: ../src/spacecmd/softwarechannel.py:1283
+#: ../src/spacecmd/softwarechannel.py:1289
 #, python-format
 msgid "Cloning %s as %s"
 msgstr "%s을(를) %s(으)로 복제 줌"
 
-#: ../src/spacecmd/softwarechannel.py:1331
+#: ../src/spacecmd/softwarechannel.py:1337
 msgid "softwarechannel_addpackages: Add packages to a software channel"
 msgstr "softwarechannel_addpackages: 패키지를 소프트웨어 채널에 추가"
 
-#: ../src/spacecmd/softwarechannel.py:1332
+#: ../src/spacecmd/softwarechannel.py:1338
 msgid "usage: softwarechannel_addpackages CHANNEL <PACKAGE ...>"
 msgstr "사용법: softwarechannel_addpackages CHANNEL <PACKAGE ...>"
 
-#: ../src/spacecmd/softwarechannel.py:1372
+#: ../src/spacecmd/softwarechannel.py:1378
 msgid "No packages to add"
 msgstr "추가할 패키지 없음"
 
-#: ../src/spacecmd/softwarechannel.py:1379
+#: ../src/spacecmd/softwarechannel.py:1385
 msgid "Add these packages [y/N]:"
 msgstr "이 패키지 추가 [y/N]:"
 
-#: ../src/spacecmd/softwarechannel.py:1391
+#: ../src/spacecmd/softwarechannel.py:1397
 msgid "softwarechannel_mergepackages: Merge packages from one software channel into another"
 msgstr "softwarechannel_mergepackages: 한 소프트웨어 채널에서 다른 채널로 패키지 병합"
 
-#: ../src/spacecmd/softwarechannel.py:1392
+#: ../src/spacecmd/softwarechannel.py:1398
 msgid "usage: softwarechannel_mergepackages SOURCE_CHANNEL TARGET_CHANNEL"
 msgstr "사용법: softwarechannel_mergepackages SOURCE_CHANNEL TARGET_CHANNEL"
 
-#: ../src/spacecmd/softwarechannel.py:1418
+#: ../src/spacecmd/softwarechannel.py:1424
 msgid "softwarechannel_removeerrata: Remove patches from a software channel"
 msgstr "softwarechannel_removeerrata: 소프트웨어 채널에서 패키지 제거"
 
-#: ../src/spacecmd/softwarechannel.py:1420
+#: ../src/spacecmd/softwarechannel.py:1426
 msgid "usage: softwarechannel_removeerrata CHANNEL <ERRATA:search:XXX ...>"
 msgstr "사용법: softwarechannel_removeerrata CHANNEL <ERRATA:search:XXX ...>"
 
-#: ../src/spacecmd/softwarechannel.py:1475
+#: ../src/spacecmd/softwarechannel.py:1481
 msgid "No patches to remove"
 msgstr "제거할 패치 없음"
 
-#: ../src/spacecmd/softwarechannel.py:1486
-#: ../src/spacecmd/softwarechannel.py:1823
+#: ../src/spacecmd/softwarechannel.py:1492
+#: ../src/spacecmd/softwarechannel.py:1829
 #, python-format
 msgid "Total Errata:   %s"
 msgstr "총 오류:   %s"
 
-#: ../src/spacecmd/softwarechannel.py:1487
-#: ../src/spacecmd/softwarechannel.py:1826
+#: ../src/spacecmd/softwarechannel.py:1493
+#: ../src/spacecmd/softwarechannel.py:1832
 #, python-format
 msgid "Total Packages: %s"
 msgstr "총 패키지: %s"
 
-#: ../src/spacecmd/softwarechannel.py:1489
+#: ../src/spacecmd/softwarechannel.py:1495
 msgid "Remove these patches [y/N]:"
 msgstr "이 패치 제거 [y/N]:"
 
-#: ../src/spacecmd/softwarechannel.py:1504
+#: ../src/spacecmd/softwarechannel.py:1510
 msgid "softwarechannel_removepackages: Remove packages from a software channel"
 msgstr "softwarechannel_removepackages: 소프트웨어 채널에서 패키지 제거"
 
-#: ../src/spacecmd/softwarechannel.py:1506
+#: ../src/spacecmd/softwarechannel.py:1512
 msgid "usage: softwarechannel_removepackages CHANNEL <PACKAGE ...>"
 msgstr "사용법: softwarechannel_removepackages CHANNEL <PACKAGE ...>"
 
-#: ../src/spacecmd/softwarechannel.py:1560
+#: ../src/spacecmd/softwarechannel.py:1566
 msgid "No packages to remove"
 msgstr "제거할 패키지 없음"
 
-#: ../src/spacecmd/softwarechannel.py:1582
+#: ../src/spacecmd/softwarechannel.py:1588
 msgid "softwarechannel_adderratabydate: Add errata from one channel into another channel based on a date range"
 msgstr "softwarechannel_adderratabydate: 날짜 범위에 따라 한 채널에서 다른 채널로 오류 추가"
 
-#: ../src/spacecmd/softwarechannel.py:1584
+#: ../src/spacecmd/softwarechannel.py:1590
 msgid "usage: softwarechannel_adderratabydate [options] SOURCE DEST BEGINDATE ENDDATE"
 msgstr "사용법: softwarechannel_adderratabydate [options] SOURCE DEST BEGINDATE ENDDATE"
 
-#: ../src/spacecmd/softwarechannel.py:1585
-#: ../src/spacecmd/softwarechannel.py:1662
+#: ../src/spacecmd/softwarechannel.py:1591
+#: ../src/spacecmd/softwarechannel.py:1668
 msgid "Date format : YYYYMMDD"
 msgstr "날짜 형식: YYYYMMDD"
 
-#: ../src/spacecmd/softwarechannel.py:1586
-#: ../src/spacecmd/softwarechannel.py:1721
-#: ../src/spacecmd/softwarechannel.py:2616
-#: ../src/spacecmd/softwarechannel.py:2659
-#: ../src/spacecmd/softwarechannel.py:2879
+#: ../src/spacecmd/softwarechannel.py:1592
+#: ../src/spacecmd/softwarechannel.py:1727
+#: ../src/spacecmd/softwarechannel.py:2622
+#: ../src/spacecmd/softwarechannel.py:2665
+#: ../src/spacecmd/softwarechannel.py:2885
 msgid "Options:"
 msgstr "옵션:"
 
-#: ../src/spacecmd/softwarechannel.py:1587
+#: ../src/spacecmd/softwarechannel.py:1593
 msgid "        -p/--publish : Publish errata to the channel (don't clone)"
 msgstr "        -p/--publish : 오류를 채널로 게시(복제하지 않음)"
 
-#: ../src/spacecmd/softwarechannel.py:1616
-#: ../src/spacecmd/softwarechannel.py:1621
-#: ../src/spacecmd/softwarechannel.py:1689
-#: ../src/spacecmd/softwarechannel.py:1694
+#: ../src/spacecmd/softwarechannel.py:1622
+#: ../src/spacecmd/softwarechannel.py:1627
+#: ../src/spacecmd/softwarechannel.py:1695
+#: ../src/spacecmd/softwarechannel.py:1700
 #, python-format
 msgid "%s is an invalid date"
 msgstr "%s은(는) 유효한 날짜가 아닙니다."
 
-#: ../src/spacecmd/softwarechannel.py:1634
+#: ../src/spacecmd/softwarechannel.py:1640
 msgid "No patches found between the given dates"
 msgstr "지정된 날짜 사이에 패치가 없음"
 
-#: ../src/spacecmd/softwarechannel.py:1641
+#: ../src/spacecmd/softwarechannel.py:1647
 #, python-format
 msgid "Publishing errata %s to %s"
 msgstr "%s 오류를 %s에 게시 중"
 
-#: ../src/spacecmd/softwarechannel.py:1659
+#: ../src/spacecmd/softwarechannel.py:1665
 msgid "softwarechannel_listerratabydate: list errata from channelbased on a date range"
 msgstr "softwarechannel_listerratabydate: 날짜 범위에 따라 채널에서 제공된 오류 나열"
 
-#: ../src/spacecmd/softwarechannel.py:1661
+#: ../src/spacecmd/softwarechannel.py:1667
 msgid "usage: softwarechannel_listerratabydate CHANNEL BEGINDATE ENDDATE"
 msgstr "사용법: softwarechannel_listerratabydate CHANNEL BEGINDATE ENDDATE"
 
-#: ../src/spacecmd/softwarechannel.py:1707
+#: ../src/spacecmd/softwarechannel.py:1713
 msgid "No errata found between the given dates"
 msgstr "지정된 날짜 사이에 오류 없음"
 
-#: ../src/spacecmd/softwarechannel.py:1718
+#: ../src/spacecmd/softwarechannel.py:1724
 msgid "softwarechannel_adderrata: Add patches from one channel into another channel"
 msgstr "softwarechannel_adderrata: 한 채널에서 다른 채널로 패치 추가"
 
-#: ../src/spacecmd/softwarechannel.py:1720
+#: ../src/spacecmd/softwarechannel.py:1726
 msgid "usage: softwarechannel_adderrata SOURCE DEST <ERRATA|search:XXX ...>"
 msgstr "사용법: softwarechannel_adderrata SOURCE DEST <ERRATA|search:XXX ...>"
 
-#: ../src/spacecmd/softwarechannel.py:1722
+#: ../src/spacecmd/softwarechannel.py:1728
 msgid "    -q/--quick : Don't display list of packages (slightly faster)"
 msgstr "    -q/--quick : 패키지 목록 표시 안 함(약간 더 빠름)"
 
-#: ../src/spacecmd/softwarechannel.py:1723
+#: ../src/spacecmd/softwarechannel.py:1729
 msgid "    -s/--skip :  Skip errata which appear to exist already in DEST"
 msgstr "    -s/--skip :  DEST에 이미 있는 오류 건너뛰기"
 
-#: ../src/spacecmd/softwarechannel.py:1751
+#: ../src/spacecmd/softwarechannel.py:1757
 #, python-format
 msgid "source channel %s does not exist!"
 msgstr "소스 채널 %s이(가) 없습니다!"
 
-#: ../src/spacecmd/softwarechannel.py:1756
+#: ../src/spacecmd/softwarechannel.py:1762
 #, python-format
 msgid "dest channel %s does not exist!"
 msgstr "대상 채널 %s이(가) 이미 있습니다!"
 
-#: ../src/spacecmd/softwarechannel.py:1809
+#: ../src/spacecmd/softwarechannel.py:1815
 msgid "No patch to add"
 msgstr "추가할 패치 없음"
 
-#: ../src/spacecmd/softwarechannel.py:1828
+#: ../src/spacecmd/softwarechannel.py:1834
 msgid "Add these patches [y/N]:"
 msgstr "이 패치 추가 [y/N]:"
 
-#: ../src/spacecmd/softwarechannel.py:1842
+#: ../src/spacecmd/softwarechannel.py:1848
 msgid "Using the old errata.clone function"
 msgstr "기존 errata.clone 함수 사용 중"
 
-#: ../src/spacecmd/softwarechannel.py:1843
+#: ../src/spacecmd/softwarechannel.py:1849
 msgid "If you have base channels for multiple OS versions, check no unexpected packages have been added"
 msgstr "여러 OS 버전에 대한 기본 채널이 있는 경우 예기치 못한 패키지가 추가되지 않았는지 확인하십시오."
 
-#: ../src/spacecmd/softwarechannel.py:1856
+#: ../src/spacecmd/softwarechannel.py:1862
 msgid "softwarechannel_getorgaccess: Get the org-access for the software channel"
 msgstr "softwarechannel_getorgaccess: 소프트웨어 채널에 대한 조직 액세스 가져오기"
 
-#: ../src/spacecmd/softwarechannel.py:1857
+#: ../src/spacecmd/softwarechannel.py:1863
 msgid "usage: softwarechannel_getorgaccess [CHANNEL ...]"
 msgstr "사용법: softwarechannel_getorgaccess [CHANNEL ...]"
 
-#: ../src/spacecmd/softwarechannel.py:1895
+#: ../src/spacecmd/softwarechannel.py:1901
 msgid "softwarechannel_setorgaccess: Set the org-access for the software channel"
 msgstr "softwarechannel_setorgaccess: 소프트웨어 채널에 대한 조직 액세스 설정"
 
-#: ../src/spacecmd/softwarechannel.py:1896
+#: ../src/spacecmd/softwarechannel.py:1902
 msgid ""
 "usage : softwarechannel_setorgaccess <CHANNEL> [options])\n"
 "-d,--disable : disable org access (private, no org sharing)\n"
@@ -5882,44 +5889,44 @@ msgstr ""
 "-e,--enable : enable org access (트러스트된 모든 조직에 대한 공용 액세스)\n"
 "-p,--protected ORG : ORG에 대해서만 보호된 조직 액세스(-p ORG의 여러 인스턴스가 허용됨)"
 
-#: ../src/spacecmd/softwarechannel.py:1936
+#: ../src/spacecmd/softwarechannel.py:1942
 #, python-format
 msgid "Making org sharing public for channel : %s "
 msgstr "채널에 대한 조직 공유 공개: %s "
 
-#: ../src/spacecmd/softwarechannel.py:1941
+#: ../src/spacecmd/softwarechannel.py:1947
 #, python-format
 msgid "Making org sharing private for channel : %s "
 msgstr "채널에 대한 조직 공유 비공개: %s "
 
-#: ../src/spacecmd/softwarechannel.py:1946
+#: ../src/spacecmd/softwarechannel.py:1952
 #, python-format
 msgid "Making org sharing protected for channel : %s "
 msgstr "채널에 대한 조직 공유 보호: %s "
 
-#: ../src/spacecmd/softwarechannel.py:1952
+#: ../src/spacecmd/softwarechannel.py:1958
 #, python-format
 msgid "Enabling %s access for channel : %s "
 msgstr "채널에 대한 %s 액세스 활성화: %s "
 
-#: ../src/spacecmd/softwarechannel.py:1957
+#: ../src/spacecmd/softwarechannel.py:1963
 #, python-format
 msgid "Disabling %s access for channel : %s "
 msgstr "채널에 대한 %s 액세스 비활성화: %s "
 
-#: ../src/spacecmd/softwarechannel.py:1970
+#: ../src/spacecmd/softwarechannel.py:1976
 msgid "softwarechannel_getorgaccesstree: Get the org-access for a software base channel and its children"
 msgstr "softwarechannel_getorgaccesstree: 소프트웨어 기본 채널 및 하위 채널에 대한 조직 액세스 가져오기"
 
-#: ../src/spacecmd/softwarechannel.py:1971
+#: ../src/spacecmd/softwarechannel.py:1977
 msgid "usage: softwarechannel_getorgaccesstree [CHANNEL]"
 msgstr "사용법: softwarechannel_getorgaccesstree [CHANNEL]"
 
-#: ../src/spacecmd/softwarechannel.py:2004
+#: ../src/spacecmd/softwarechannel.py:2010
 msgid "softwarechannel_setorgaccesstree: set the org-access for a software base channel and its children"
 msgstr "softwarechannel_setorgaccesstree: 소프트웨어 기본 채널 및 하위 채널에 대한 조직 액세스 설정"
 
-#: ../src/spacecmd/softwarechannel.py:2005
+#: ../src/spacecmd/softwarechannel.py:2011
 msgid ""
 "usage: softwarechannel_setorgaccesstree <CHANNEL> [options])\n"
 "-d,--disable : disable org access (private, no org sharing)\n"
@@ -5931,27 +5938,27 @@ msgstr ""
 "-e,--enable : enable org access (트러스트된 모든 조직에 대한 공용 액세스)\n"
 "-p,--protected ORG : ORG에 대해서만 보호된 조직 액세스(-p ORG의 여러 인스턴스가 허용됨)"
 
-#: ../src/spacecmd/softwarechannel.py:2044
+#: ../src/spacecmd/softwarechannel.py:2050
 msgid "softwarechannel_regenerateneededcache: "
 msgstr "softwarechannel_regenerateneededcache: "
 
-#: ../src/spacecmd/softwarechannel.py:2045
+#: ../src/spacecmd/softwarechannel.py:2051
 msgid "Regenerate the needed errata and package cache for all systems"
 msgstr "모든 시스템에 필요한 오류 및 패키지 캐시 재생성"
 
-#: ../src/spacecmd/softwarechannel.py:2047
+#: ../src/spacecmd/softwarechannel.py:2053
 msgid "usage: softwarechannel_regenerateneededcache"
 msgstr "사용법: softwarechannel_regenerateneededcache"
 
-#: ../src/spacecmd/softwarechannel.py:2061
+#: ../src/spacecmd/softwarechannel.py:2067
 msgid "softwarechannel_regenerateyumcache: "
 msgstr "softwarechannel_regenerateyumcache: "
 
-#: ../src/spacecmd/softwarechannel.py:2062
+#: ../src/spacecmd/softwarechannel.py:2068
 msgid "Regenerate the YUM cache for a software channel"
 msgstr "소프트웨어 채널에 대한 YUM 캐시 재생성"
 
-#: ../src/spacecmd/softwarechannel.py:2064
+#: ../src/spacecmd/softwarechannel.py:2070
 msgid ""
 "usage: softwarechannel_regenerateyumcache [options] <CHANNEL ...>\n"
 "\n"
@@ -5965,39 +5972,39 @@ msgstr ""
 "      -f 캐시 강제 재생성\n"
 "    "
 
-#: ../src/spacecmd/softwarechannel.py:2108
+#: ../src/spacecmd/softwarechannel.py:2114
 msgid "no softwarechannel label given"
 msgstr "소프트웨어 채널 레이블이 지정되지 않음"
 
-#: ../src/spacecmd/softwarechannel.py:2111
+#: ../src/spacecmd/softwarechannel.py:2117
 msgid "invalid softwarechannel label "
 msgstr "잘못된 소프트웨어 채널 레이블 "
 
-#: ../src/spacecmd/softwarechannel.py:2129
+#: ../src/spacecmd/softwarechannel.py:2135
 msgid "softwarechannel_diff: diff softwarechannel files"
 msgstr "softwarechannel_diff: 차이 소프트웨어 채널 파일"
 
-#: ../src/spacecmd/softwarechannel.py:2131
+#: ../src/spacecmd/softwarechannel.py:2137
 msgid "usage: softwarechannel_diff SOURCE_CHANNEL TARGET_CHANNEL"
 msgstr "사용법: softwarechannel_diff SOURCE_CHANNEL TARGET_CHANNEL"
 
-#: ../src/spacecmd/softwarechannel.py:2192
+#: ../src/spacecmd/softwarechannel.py:2198
 msgid "softwarechannel_errata_diff: diff softwarechannel files"
 msgstr "softwarechannel_errata_diff: 차이 소프트웨어 채널 파일"
 
-#: ../src/spacecmd/softwarechannel.py:2194
+#: ../src/spacecmd/softwarechannel.py:2200
 msgid "usage: softwarechannel_errata_diff SOURCE_CHANNEL TARGET_CHANNEL"
 msgstr "사용법: softwarechannel_errata_diff SOURCE_CHANNEL TARGET_CHANNEL"
 
-#: ../src/spacecmd/softwarechannel.py:2244
+#: ../src/spacecmd/softwarechannel.py:2250
 msgid "softwarechannel_sync: "
 msgstr "softwarechannel_sync: "
 
-#: ../src/spacecmd/softwarechannel.py:2245
+#: ../src/spacecmd/softwarechannel.py:2251
 msgid "sync the packages of two software channels"
 msgstr "두 소프트웨어 채널의 패키지 동기화"
 
-#: ../src/spacecmd/softwarechannel.py:2247
+#: ../src/spacecmd/softwarechannel.py:2253
 msgid ""
 "usage: softwarechannel_sync SOURCE_CHANNEL TARGET_CHANNEL [options])\n"
 "    -q,--quiet : quiet mode (omits the output of common packages in both channels)"
@@ -6005,320 +6012,320 @@ msgstr ""
 "사용법: softwarechannel_sync SOURCE_CHANNEL TARGET_CHANNEL [옵션])\n"
 "    -q,--quiet : 자동 모드(두 채널에서 공통 패키지 출력 생략)"
 
-#: ../src/spacecmd/softwarechannel.py:2289
+#: ../src/spacecmd/softwarechannel.py:2295
 #, python-format
 msgid "%s packages from softwarechannel %s to %s"
 msgstr "소프트웨어 채널 %s에서 %s(으)로의 %s 패키지"
 
-#: ../src/spacecmd/softwarechannel.py:2308
-#: ../src/spacecmd/softwarechannel.py:2316
-#: ../src/spacecmd/softwarechannel.py:2430
-#: ../src/spacecmd/softwarechannel.py:2438
-#: ../src/spacecmd/softwarechannel.py:2570
-#: ../src/spacecmd/softwarechannel.py:2578
+#: ../src/spacecmd/softwarechannel.py:2314
+#: ../src/spacecmd/softwarechannel.py:2322
+#: ../src/spacecmd/softwarechannel.py:2436
+#: ../src/spacecmd/softwarechannel.py:2444
+#: ../src/spacecmd/softwarechannel.py:2576
+#: ../src/spacecmd/softwarechannel.py:2584
 msgid "failed to read key id"
 msgstr "키 ID를 읽지 못함"
 
-#: ../src/spacecmd/softwarechannel.py:2319
+#: ../src/spacecmd/softwarechannel.py:2325
 msgid "packages common in both channels:"
 msgstr "두 채널의 공통 패키지:"
 
-#: ../src/spacecmd/softwarechannel.py:2324
+#: ../src/spacecmd/softwarechannel.py:2330
 msgid "Omitting common packages in both specified channels"
 msgstr "지정된 두 채널에서 공통 패키지 생략 중"
 
-#: ../src/spacecmd/softwarechannel.py:2329
+#: ../src/spacecmd/softwarechannel.py:2335
 msgid "packages to add to channel \""
 msgstr "다음 채널에 추가할 패키지: \""
 
-#: ../src/spacecmd/softwarechannel.py:2337
+#: ../src/spacecmd/softwarechannel.py:2343
 msgid "packages to remove from channel \""
 msgstr "다음 채널에서 제거할 패키지: \""
 
-#: ../src/spacecmd/softwarechannel.py:2343
-#: ../src/spacecmd/softwarechannel.py:2465
-#: ../src/spacecmd/softwarechannel.py:2595
+#: ../src/spacecmd/softwarechannel.py:2349
+#: ../src/spacecmd/softwarechannel.py:2471
+#: ../src/spacecmd/softwarechannel.py:2601
 msgid "summary:"
 msgstr "요약:"
 
-#: ../src/spacecmd/softwarechannel.py:2344
-#: ../src/spacecmd/softwarechannel.py:2345
+#: ../src/spacecmd/softwarechannel.py:2350
+#: ../src/spacecmd/softwarechannel.py:2351
 msgid " packages"
 msgstr " 패키지"
 
-#: ../src/spacecmd/softwarechannel.py:2346
+#: ../src/spacecmd/softwarechannel.py:2352
 msgid "    add    "
 msgstr "    추가    "
 
-#: ../src/spacecmd/softwarechannel.py:2347
+#: ../src/spacecmd/softwarechannel.py:2353
 msgid " packages to   "
 msgstr " 패키지 대상   "
 
-#: ../src/spacecmd/softwarechannel.py:2350
+#: ../src/spacecmd/softwarechannel.py:2356
 msgid "    remove "
 msgstr "    제거 "
 
-#: ../src/spacecmd/softwarechannel.py:2351
+#: ../src/spacecmd/softwarechannel.py:2357
 msgid " packages from "
 msgstr " 다음에서 제공된 패키지: "
 
-#: ../src/spacecmd/softwarechannel.py:2353
-#: ../src/spacecmd/softwarechannel.py:2473
+#: ../src/spacecmd/softwarechannel.py:2359
+#: ../src/spacecmd/softwarechannel.py:2479
 msgid "Perform these changes to channel "
 msgstr "채널에서 이 변경 수행 "
 
-#: ../src/spacecmd/softwarechannel.py:2374
+#: ../src/spacecmd/softwarechannel.py:2380
 msgid "softwarechannel_errata_sync: "
 msgstr "softwarechannel_errata_sync: "
 
-#: ../src/spacecmd/softwarechannel.py:2375
+#: ../src/spacecmd/softwarechannel.py:2381
 msgid "sync errata of two software channels"
 msgstr "두 소프트웨어 채널의 오류 동기화"
 
-#: ../src/spacecmd/softwarechannel.py:2377
+#: ../src/spacecmd/softwarechannel.py:2383
 msgid "usage: softwarechannel_errata_sync SOURCE_CHANNEL TARGET_CHANNEL"
 msgstr "사용법: softwarechannel_errata_sync SOURCE_CHANNEL TARGET_CHANNEL"
 
-#: ../src/spacecmd/softwarechannel.py:2416
+#: ../src/spacecmd/softwarechannel.py:2422
 msgid "syncing errata from softwarechannel "
 msgstr "소프트웨어 채널에서 오류 동기화 중 "
 
-#: ../src/spacecmd/softwarechannel.py:2417
-#: ../src/spacecmd/softwarechannel.py:2549
+#: ../src/spacecmd/softwarechannel.py:2423
+#: ../src/spacecmd/softwarechannel.py:2555
 msgid " to "
 msgstr " 대상 "
 
-#: ../src/spacecmd/softwarechannel.py:2441
+#: ../src/spacecmd/softwarechannel.py:2447
 msgid "errata common in both channels:"
 msgstr "두 채널의 공통 오류:"
 
-#: ../src/spacecmd/softwarechannel.py:2450
+#: ../src/spacecmd/softwarechannel.py:2456
 msgid "errata to add to channel \""
 msgstr "다음 채널에 추가할 오류: \""
 
-#: ../src/spacecmd/softwarechannel.py:2459
+#: ../src/spacecmd/softwarechannel.py:2465
 msgid "errata to remove from channel \""
 msgstr "채널에서 제거할 오류: \""
 
-#: ../src/spacecmd/softwarechannel.py:2468
-#: ../src/spacecmd/softwarechannel.py:2598
+#: ../src/spacecmd/softwarechannel.py:2474
+#: ../src/spacecmd/softwarechannel.py:2604
 msgid "    add   "
 msgstr "    추가   "
 
-#: ../src/spacecmd/softwarechannel.py:2469
+#: ../src/spacecmd/softwarechannel.py:2475
 msgid "errata to  "
 msgstr "오류 대상  "
 
-#: ../src/spacecmd/softwarechannel.py:2470
+#: ../src/spacecmd/softwarechannel.py:2476
 msgid "    remove"
 msgstr "    제거"
 
-#: ../src/spacecmd/softwarechannel.py:2471
+#: ../src/spacecmd/softwarechannel.py:2477
 msgid "errata from"
 msgstr "오류 출처"
 
-#: ../src/spacecmd/softwarechannel.py:2496
+#: ../src/spacecmd/softwarechannel.py:2502
 msgid "softwarechannel_errata_merge: "
 msgstr "softwarechannel_errata_merge: "
 
-#: ../src/spacecmd/softwarechannel.py:2497
+#: ../src/spacecmd/softwarechannel.py:2503
 msgid "merge errata of one software channel into another"
 msgstr "소프트웨어 채널의 오류를 다른 채널로 병합"
 
-#: ../src/spacecmd/softwarechannel.py:2499
+#: ../src/spacecmd/softwarechannel.py:2505
 msgid "usage:   softwarechannel_errata_merge SOURCE_CHANNEL TARGET_CHANNEL [FROM_DATE] [TO_DATE]"
 msgstr "사용법:   softwarechannel_errata_merge SOURCE_CHANNEL TARGET_CHANNEL [FROM_DATE] [TO_DATE]"
 
-#: ../src/spacecmd/softwarechannel.py:2500
+#: ../src/spacecmd/softwarechannel.py:2506
 msgid "example: softwarechannel_errata_merge OldSoftChannel NewSoftChannel 2018-01-01"
 msgstr "예: softwarechannel_errata_merge OldSoftChannel NewSoftChannel 2018-01-01"
 
-#: ../src/spacecmd/softwarechannel.py:2501
+#: ../src/spacecmd/softwarechannel.py:2507
 msgid "note:    Providing only FROM_DATE will merge all errata since that date."
 msgstr "참고: FROM_DATE만 입력하면 해당 날짜 이후의 모든 오류를 병합합니다."
 
-#: ../src/spacecmd/softwarechannel.py:2502
+#: ../src/spacecmd/softwarechannel.py:2508
 msgid "note:    When no date is provided, all errata will be merged."
 msgstr "참고: 날짜를 입력하지 않으면 모든 오류가 병합됩니다."
 
-#: ../src/spacecmd/softwarechannel.py:2532
-#: ../src/spacecmd/softwarechannel.py:2539
+#: ../src/spacecmd/softwarechannel.py:2538
+#: ../src/spacecmd/softwarechannel.py:2545
 msgid "wrong dateformat: "
 msgstr "잘못된 날짜 형식: "
 
-#: ../src/spacecmd/softwarechannel.py:2532
-#: ../src/spacecmd/softwarechannel.py:2539
+#: ../src/spacecmd/softwarechannel.py:2538
+#: ../src/spacecmd/softwarechannel.py:2545
 msgid " please specify as: YYYY-MM-DD"
 msgstr " 다음과 같이 지정: YYYY-MM-DD"
 
-#: ../src/spacecmd/softwarechannel.py:2548
+#: ../src/spacecmd/softwarechannel.py:2554
 msgid "merging errata from softwarechannel "
 msgstr "소프트웨어 채널의 오류 병합 "
 
 #. pylint: disable=len-as-condition
-#: ../src/spacecmd/softwarechannel.py:2585
+#: ../src/spacecmd/softwarechannel.py:2591
 msgid "{} contains no errata which is not already present in {}"
 msgstr "{}에는 {}에 없는 오류가 포함되지 않음"
 
-#: ../src/spacecmd/softwarechannel.py:2590
+#: ../src/spacecmd/softwarechannel.py:2596
 msgid "errata to add to channel {}: "
 msgstr "{} 채널에 추가할 오류: "
 
-#: ../src/spacecmd/softwarechannel.py:2596
-#: ../src/spacecmd/softwarechannel.py:2597
+#: ../src/spacecmd/softwarechannel.py:2602
+#: ../src/spacecmd/softwarechannel.py:2603
 msgid " errata"
 msgstr " 오류"
 
-#: ../src/spacecmd/softwarechannel.py:2599
+#: ../src/spacecmd/softwarechannel.py:2605
 msgid " errata to  "
 msgstr " 오류 대상  "
 
-#: ../src/spacecmd/softwarechannel.py:2601
+#: ../src/spacecmd/softwarechannel.py:2607
 msgid "Perform these changes to channel {} [y/N]:"
 msgstr "{} 채널에 이 변경 수행 [y/N]:"
 
-#: ../src/spacecmd/softwarechannel.py:2612
+#: ../src/spacecmd/softwarechannel.py:2618
 msgid "softwarechannel_syncrepos: "
 msgstr "softwarechannel_syncrepos: "
 
-#: ../src/spacecmd/softwarechannel.py:2613
+#: ../src/spacecmd/softwarechannel.py:2619
 msgid "Sync users repos for a software channel"
 msgstr "소프트웨어 채널의 사용자 저장소 동기화"
 
-#: ../src/spacecmd/softwarechannel.py:2615
+#: ../src/spacecmd/softwarechannel.py:2621
 msgid "usage: softwarechannel_syncrepos <CHANNEL ...>"
 msgstr "사용법: softwarechannel_syncrepos <CHANNEL ...>"
 
-#: ../src/spacecmd/softwarechannel.py:2617
-#: ../src/spacecmd/softwarechannel.py:2660
+#: ../src/spacecmd/softwarechannel.py:2623
+#: ../src/spacecmd/softwarechannel.py:2666
 msgid "    -e/--no-errata : Do not sync errata"
 msgstr "    -e/--no-errata : 오류를 동기화하지 않음"
 
-#: ../src/spacecmd/softwarechannel.py:2618
-#: ../src/spacecmd/softwarechannel.py:2661
+#: ../src/spacecmd/softwarechannel.py:2624
+#: ../src/spacecmd/softwarechannel.py:2667
 msgid "    -f/--fail : Terminate upon any error"
 msgstr "    -f/--fail : 오류 발생 시 종료"
 
-#: ../src/spacecmd/softwarechannel.py:2619
-#: ../src/spacecmd/softwarechannel.py:2662
+#: ../src/spacecmd/softwarechannel.py:2625
+#: ../src/spacecmd/softwarechannel.py:2668
 msgid "    -k/--sync-kickstart : Create kickstartable tree"
 msgstr "    -k/--sync-kickstart : 킥스타트 트리 생성"
 
-#: ../src/spacecmd/softwarechannel.py:2620
-#: ../src/spacecmd/softwarechannel.py:2663
+#: ../src/spacecmd/softwarechannel.py:2626
+#: ../src/spacecmd/softwarechannel.py:2669
 msgid "    -l/--latest : Only download latest package versions when repo syncs"
 msgstr "    -l/--latest : 저장소 동기화 시 가장 최신 패키지 버전만 다운로드"
 
-#: ../src/spacecmd/softwarechannel.py:2655
+#: ../src/spacecmd/softwarechannel.py:2661
 msgid "softwarechannel_setsyncschedule: "
 msgstr "softwarechannel_setsyncschedule: "
 
-#: ../src/spacecmd/softwarechannel.py:2656
+#: ../src/spacecmd/softwarechannel.py:2662
 msgid "Sets the repo sync schedule for a software channel"
 msgstr "소프트웨어 채널에 대한 저장소 동기화 일정 설정"
 
-#: ../src/spacecmd/softwarechannel.py:2658
+#: ../src/spacecmd/softwarechannel.py:2664
 msgid "usage: softwarechannel_setsyncschedule <CHANNEL> <SCHEDULE>"
 msgstr "사용법: softwarechannel_setsyncschedule <CHANNEL> <SCHEDULE>"
 
-#: ../src/spacecmd/softwarechannel.py:2665
+#: ../src/spacecmd/softwarechannel.py:2671
 msgid "The schedule is specified in Quartz CronTrigger format without enclosing quotes."
 msgstr "일정은 따옴표로 감싸지 않고 Quartz CronTrigger 형식으로 지정됩니다."
 
-#: ../src/spacecmd/softwarechannel.py:2666
+#: ../src/spacecmd/softwarechannel.py:2672
 msgid "For example, to set a schedule of every day at 1am, <SCHEDULE> would be 0 0 1 * * ?"
 msgstr "예를 들어, 매일 오전 1시에 예약을 설정하려면 <SCHEDULE>은 0 0 1 * * ?이어야 합니다."
 
-#: ../src/spacecmd/softwarechannel.py:2667
+#: ../src/spacecmd/softwarechannel.py:2673
 msgid "If <SCHEDULE> is left empty, it will be disabled."
 msgstr "<SCHEDULE>을 비워두면 비활성화됩니다."
 
-#: ../src/spacecmd/softwarechannel.py:2702
+#: ../src/spacecmd/softwarechannel.py:2708
 msgid "softwarechannel_removesyncschedule: "
 msgstr "softwarechannel_removesyncschedule: "
 
-#: ../src/spacecmd/softwarechannel.py:2703
+#: ../src/spacecmd/softwarechannel.py:2709
 msgid "Removes the repo sync schedule for a software channel"
 msgstr "소프트웨어 채널에 대한 저장소 동기화 일정 제거"
 
-#: ../src/spacecmd/softwarechannel.py:2705
+#: ../src/spacecmd/softwarechannel.py:2711
 msgid "usage: softwarechannel_removesyncschedule <CHANNEL>"
 msgstr "사용법: softwarechannel_removesyncschedule <CHANNEL>"
 
-#: ../src/spacecmd/softwarechannel.py:2730
+#: ../src/spacecmd/softwarechannel.py:2736
 msgid "softwarechannel_listsyncschedule: List sync schedules for all software channels"
 msgstr "softwarechannel_listsyncschedule: 모든 소프트웨어 채널의 동기화 일정 나열"
 
-#: ../src/spacecmd/softwarechannel.py:2732
+#: ../src/spacecmd/softwarechannel.py:2738
 msgid "softwarechannel_listsyncschedule : List all channels"
 msgstr "softwarechannel_listsyncschedule : 모든 채널 나열"
 
-#: ../src/spacecmd/softwarechannel.py:2755
+#: ../src/spacecmd/softwarechannel.py:2761
 msgid "key"
 msgstr "키"
 
-#: ../src/spacecmd/softwarechannel.py:2755
+#: ../src/spacecmd/softwarechannel.py:2761
 msgid "Channel Name"
 msgstr "채널 이름"
 
-#: ../src/spacecmd/softwarechannel.py:2755
+#: ../src/spacecmd/softwarechannel.py:2761
 msgid "Update Schedule"
 msgstr "일정 업데이트"
 
-#: ../src/spacecmd/softwarechannel.py:2767
+#: ../src/spacecmd/softwarechannel.py:2773
 msgid "softwarechannel_addrepo: Add a repo to a software channel"
 msgstr "softwarechannel_addrepo: 소프트웨어 채널에 저장소 추가"
 
-#: ../src/spacecmd/softwarechannel.py:2768
+#: ../src/spacecmd/softwarechannel.py:2774
 msgid "usage: softwarechannel_addrepo CHANNEL REPO"
 msgstr "사용법: softwarechannel_addrepo CHANNEL REPO"
 
-#: ../src/spacecmd/softwarechannel.py:2803
+#: ../src/spacecmd/softwarechannel.py:2809
 msgid "softwarechannel_removerepo: Remove a repo from a software channel"
 msgstr "softwarechannel_removerepo: 소프트웨어 채널에서 저장소 제거"
 
-#: ../src/spacecmd/softwarechannel.py:2804
+#: ../src/spacecmd/softwarechannel.py:2810
 msgid "usage: softwarechannel_removerepo CHANNEL REPO"
 msgstr "사용법: softwarechannel_removerepo CHANNEL REPO"
 
-#: ../src/spacecmd/softwarechannel.py:2846
+#: ../src/spacecmd/softwarechannel.py:2852
 msgid "softwarechannel_listrepos: List the repos for a software channel"
 msgstr "softwarechannel_listrepos: 소프트웨어 채널에 대한 저장소 나열"
 
-#: ../src/spacecmd/softwarechannel.py:2847
+#: ../src/spacecmd/softwarechannel.py:2853
 msgid "usage: softwarechannel_listrepos CHANNEL"
 msgstr "사용법: softwarechannel_listrepos CHANNEL"
 
-#: ../src/spacecmd/softwarechannel.py:2870
+#: ../src/spacecmd/softwarechannel.py:2876
 msgid "No repos have been found for this channel."
 msgstr "이 채널에 대한 저장소를 찾을 수 없습니다."
 
-#: ../src/spacecmd/softwarechannel.py:2877
+#: ../src/spacecmd/softwarechannel.py:2883
 msgid "softwarechannel_mirrorpackages: Download packages of a given channel"
 msgstr "softwarechannel_mirrorpackages: 지정된 채널의 패키지 다운로드"
 
-#: ../src/spacecmd/softwarechannel.py:2878
+#: ../src/spacecmd/softwarechannel.py:2884
 msgid "usage: softwarechannel_mirrorpackages CHANNEL"
 msgstr "사용법: softwarechannel_mirrorpackages CHANNEL"
 
-#: ../src/spacecmd/softwarechannel.py:2880
+#: ../src/spacecmd/softwarechannel.py:2886
 msgid "    -l/--latest : Only mirror latest package version"
 msgstr "    -l/--latest : 가장 최신 패키지 버전만 미러링"
 
-#: ../src/spacecmd/softwarechannel.py:2911
+#: ../src/spacecmd/softwarechannel.py:2917
 msgid "Skipping"
 msgstr "건너뛰는 중"
 
-#: ../src/spacecmd/softwarechannel.py:2913
+#: ../src/spacecmd/softwarechannel.py:2919
 msgid "Fetching package"
 msgstr "패키지를 가져오는 중"
 
-#: ../src/spacecmd/softwarechannel.py:2918
+#: ../src/spacecmd/softwarechannel.py:2924
 #, python-format
 msgid "Received package %s from channel %s is broken. Content is too short"
 msgstr "%s 채널에서 수신된 %s 패키지가 손상되었습니다. 컨텐트가 너무 짧습니다."
 
-#: ../src/spacecmd/softwarechannel.py:2922
+#: ../src/spacecmd/softwarechannel.py:2928
 #, python-format
 msgid "Could not fetch package %s from channel %s"
 msgstr "%s 채널에서 %s 패키지를 가져올 수 없음"

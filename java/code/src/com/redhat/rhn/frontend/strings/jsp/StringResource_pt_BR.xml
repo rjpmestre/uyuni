@@ -29609,6 +29609,13 @@ Serão exibidos somente pacotes de uma arquitetura compatível.</target>
         <source>Calculate CLM Differences</source>
       <target state="new"/>
   </trans-unit>
+      <trans-unit id="pkg.lock.message.lockmissingpkg" xml:space="preserve">
+        <source>Failed to lock selected packages. Can't find one of the packages to lock.</source>
+            <context-group name="ctx">
+          <context context-type="sourcefile">/rhn/systems/details/packages/LockPackages.do</context>
+        </context-group>
+      <target state="new"/>
+  </trans-unit>
       </body>
   </file>
 </xliff>
