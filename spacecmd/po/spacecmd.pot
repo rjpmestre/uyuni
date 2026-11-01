@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 15:54+0200\n"
+"POT-Creation-Date: 2026-11-01 12:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -320,10 +320,10 @@ msgid "System Groups"
 msgstr ""
 
 #: ../src/spacecmd/activationkey.py:994 ../src/spacecmd/package.py:206
-#: ../src/spacecmd/package.py:264 ../src/spacecmd/softwarechannel.py:1375
-#: ../src/spacecmd/softwarechannel.py:1481
-#: ../src/spacecmd/softwarechannel.py:1563
-#: ../src/spacecmd/softwarechannel.py:1817
+#: ../src/spacecmd/package.py:264 ../src/spacecmd/softwarechannel.py:1381
+#: ../src/spacecmd/softwarechannel.py:1487
+#: ../src/spacecmd/softwarechannel.py:1569
+#: ../src/spacecmd/softwarechannel.py:1823
 msgid "Packages"
 msgstr ""
 
@@ -1062,7 +1062,7 @@ msgid "Select:"
 msgstr ""
 
 #: ../src/spacecmd/configchannel.py:821 ../src/spacecmd/configchannel.py:934
-#: ../src/spacecmd/softwarechannel.py:1359
+#: ../src/spacecmd/softwarechannel.py:1365
 #, python-format
 msgid "%s is not a valid channel"
 msgstr ""
@@ -3762,7 +3762,7 @@ msgid "No packages found to remove"
 msgstr ""
 
 #: ../src/spacecmd/package.py:210 ../src/spacecmd/package.py:268
-#: ../src/spacecmd/softwarechannel.py:1567 ../src/spacecmd/system.py:999
+#: ../src/spacecmd/softwarechannel.py:1573 ../src/spacecmd/system.py:999
 msgid "Remove these packages [y/N]:"
 msgstr ""
 
@@ -4752,7 +4752,7 @@ msgid "softwarechannel_listchildchannels: List child software channels"
 msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:178
-#: ../src/spacecmd/softwarechannel.py:2731
+#: ../src/spacecmd/softwarechannel.py:2737
 msgid "usage:"
 msgstr ""
 
@@ -5075,7 +5075,7 @@ msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:775
 #: ../src/spacecmd/softwarechannel.py:907
-#: ../src/spacecmd/softwarechannel.py:1077
+#: ../src/spacecmd/softwarechannel.py:1080
 msgid "Channel Label:"
 msgstr ""
 
@@ -5105,8 +5105,8 @@ msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:808
 #: ../src/spacecmd/softwarechannel.py:936
-#: ../src/spacecmd/softwarechannel.py:1090
-#: ../src/spacecmd/softwarechannel.py:1179
+#: ../src/spacecmd/softwarechannel.py:1093
+#: ../src/spacecmd/softwarechannel.py:1185
 msgid "GPG URL:"
 msgstr ""
 
@@ -5116,8 +5116,8 @@ msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:814
 #: ../src/spacecmd/softwarechannel.py:942
-#: ../src/spacecmd/softwarechannel.py:1091
-#: ../src/spacecmd/softwarechannel.py:1180
+#: ../src/spacecmd/softwarechannel.py:1094
+#: ../src/spacecmd/softwarechannel.py:1186
 msgid "GPG ID:"
 msgstr ""
 
@@ -5127,8 +5127,8 @@ msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:820
 #: ../src/spacecmd/softwarechannel.py:948
-#: ../src/spacecmd/softwarechannel.py:1092
-#: ../src/spacecmd/softwarechannel.py:1181
+#: ../src/spacecmd/softwarechannel.py:1095
+#: ../src/spacecmd/softwarechannel.py:1187
 msgid "GPG Fingerprint:"
 msgstr ""
 
@@ -5137,8 +5137,8 @@ msgid "Disable GPG CHECK (blank to keep unchanged)"
 msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:826
-#: ../src/spacecmd/softwarechannel.py:1093
-#: ../src/spacecmd/softwarechannel.py:1182
+#: ../src/spacecmd/softwarechannel.py:1096
+#: ../src/spacecmd/softwarechannel.py:1188
 msgid "Disable GPG Check [yes/no]? "
 msgstr ""
 
@@ -5173,7 +5173,7 @@ msgid ""
 msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:906
-#: ../src/spacecmd/softwarechannel.py:1076
+#: ../src/spacecmd/softwarechannel.py:1079
 msgid "Channel Name:"
 msgstr ""
 
@@ -5182,7 +5182,7 @@ msgid "Channel Summary:"
 msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:916
-#: ../src/spacecmd/softwarechannel.py:1084
+#: ../src/spacecmd/softwarechannel.py:1087
 msgid "Select Parent [blank to create a base channel]:"
 msgstr ""
 
@@ -5215,12 +5215,12 @@ msgid "Disable GPG Check [y/N]? "
 msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:1006
-#: ../src/spacecmd/softwarechannel.py:1104
+#: ../src/spacecmd/softwarechannel.py:1107
 msgid "A channel name is required"
 msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:1010
-#: ../src/spacecmd/softwarechannel.py:1108
+#: ../src/spacecmd/softwarechannel.py:1111
 msgid "A channel label is required"
 msgstr ""
 
@@ -5239,6 +5239,13 @@ msgid "softwarechannel_clone: Clone a software channel"
 msgstr ""
 
 #: ../src/spacecmd/softwarechannel.py:1036
+#: ../src/spacecmd/softwarechannel.py:1141
+msgid ""
+"Patches already cloned in the organization are reused as they are, so\n"
+"changes to the original patches since then, are not included."
+msgstr ""
+
+#: ../src/spacecmd/softwarechannel.py:1039
 msgid ""
 "usage: softwarechannel_clone [options])\n"
 "\n"
@@ -5257,46 +5264,46 @@ msgid ""
 "        replaces foo with bar in the clone name and label"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1071
-#: ../src/spacecmd/softwarechannel.py:1171
+#: ../src/spacecmd/softwarechannel.py:1074
+#: ../src/spacecmd/softwarechannel.py:1177
 msgid "Source Channels:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1075
-#: ../src/spacecmd/softwarechannel.py:1174
+#: ../src/spacecmd/softwarechannel.py:1078
+#: ../src/spacecmd/softwarechannel.py:1180
 msgid "Select source channel:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1079
+#: ../src/spacecmd/softwarechannel.py:1082
 msgid "Base Channels:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1087
-#: ../src/spacecmd/softwarechannel.py:1177
+#: ../src/spacecmd/softwarechannel.py:1090
+#: ../src/spacecmd/softwarechannel.py:1183
 msgid "Copy source channel GPG details? [y/N]:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1096
-#: ../src/spacecmd/softwarechannel.py:1185
+#: ../src/spacecmd/softwarechannel.py:1099
+#: ../src/spacecmd/softwarechannel.py:1191
 msgid "Original State (No Errata) [y/N]:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1100
-#: ../src/spacecmd/softwarechannel.py:1188
+#: ../src/spacecmd/softwarechannel.py:1103
+#: ../src/spacecmd/softwarechannel.py:1194
 msgid "A source channel is required"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1121
-#: ../src/spacecmd/softwarechannel.py:1199
+#: ../src/spacecmd/softwarechannel.py:1124
+#: ../src/spacecmd/softwarechannel.py:1205
 msgid "Only [yes/no] values are acceptable for --disable-gpg-check"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1137
+#: ../src/spacecmd/softwarechannel.py:1140
 msgid ""
 "softwarechannel_clonetree: Clone a software channel and its child channels"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1138
+#: ../src/spacecmd/softwarechannel.py:1144
 msgid ""
 "usage: softwarechannel_clonetree [options])\n"
 "             e.g    softwarechannel_clonetree foobasechannel -p \"my_\"\n"
@@ -5317,216 +5324,216 @@ msgid ""
 "        replaces foo with bar in the clone name, label and description"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1175
+#: ../src/spacecmd/softwarechannel.py:1181
 msgid "Prefix:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1192
+#: ../src/spacecmd/softwarechannel.py:1198
 msgid "A prefix or regex is required"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1204
-#: ../src/spacecmd/softwarechannel.py:1989
-#: ../src/spacecmd/softwarechannel.py:2029
+#: ../src/spacecmd/softwarechannel.py:1210
+#: ../src/spacecmd/softwarechannel.py:1995
+#: ../src/spacecmd/softwarechannel.py:2035
 msgid "Channel does not exist or is not a base channel!"
 msgstr ""
 
 #. Shouldn't ever get here due to earlier checks
-#: ../src/spacecmd/softwarechannel.py:1231
+#: ../src/spacecmd/softwarechannel.py:1237
 msgid "called without prefix or regex option!"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1283
+#: ../src/spacecmd/softwarechannel.py:1289
 #, python-format
 msgid "Cloning %s as %s"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1331
+#: ../src/spacecmd/softwarechannel.py:1337
 msgid "softwarechannel_addpackages: Add packages to a software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1332
+#: ../src/spacecmd/softwarechannel.py:1338
 msgid "usage: softwarechannel_addpackages CHANNEL <PACKAGE ...>"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1372
+#: ../src/spacecmd/softwarechannel.py:1378
 msgid "No packages to add"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1379
+#: ../src/spacecmd/softwarechannel.py:1385
 msgid "Add these packages [y/N]:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1391
+#: ../src/spacecmd/softwarechannel.py:1397
 msgid ""
 "softwarechannel_mergepackages: Merge packages from one software channel into "
 "another"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1392
+#: ../src/spacecmd/softwarechannel.py:1398
 msgid "usage: softwarechannel_mergepackages SOURCE_CHANNEL TARGET_CHANNEL"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1418
+#: ../src/spacecmd/softwarechannel.py:1424
 msgid "softwarechannel_removeerrata: Remove patches from a software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1420
+#: ../src/spacecmd/softwarechannel.py:1426
 msgid "usage: softwarechannel_removeerrata CHANNEL <ERRATA:search:XXX ...>"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1475
+#: ../src/spacecmd/softwarechannel.py:1481
 msgid "No patches to remove"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1486
-#: ../src/spacecmd/softwarechannel.py:1823
+#: ../src/spacecmd/softwarechannel.py:1492
+#: ../src/spacecmd/softwarechannel.py:1829
 #, python-format
 msgid "Total Errata:   %s"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1487
-#: ../src/spacecmd/softwarechannel.py:1826
+#: ../src/spacecmd/softwarechannel.py:1493
+#: ../src/spacecmd/softwarechannel.py:1832
 #, python-format
 msgid "Total Packages: %s"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1489
+#: ../src/spacecmd/softwarechannel.py:1495
 msgid "Remove these patches [y/N]:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1504
+#: ../src/spacecmd/softwarechannel.py:1510
 msgid "softwarechannel_removepackages: Remove packages from a software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1506
+#: ../src/spacecmd/softwarechannel.py:1512
 msgid "usage: softwarechannel_removepackages CHANNEL <PACKAGE ...>"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1560
+#: ../src/spacecmd/softwarechannel.py:1566
 msgid "No packages to remove"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1582
+#: ../src/spacecmd/softwarechannel.py:1588
 msgid ""
 "softwarechannel_adderratabydate: Add errata from one channel into another "
 "channel based on a date range"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1584
+#: ../src/spacecmd/softwarechannel.py:1590
 msgid ""
 "usage: softwarechannel_adderratabydate [options] SOURCE DEST BEGINDATE "
 "ENDDATE"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1585
-#: ../src/spacecmd/softwarechannel.py:1662
+#: ../src/spacecmd/softwarechannel.py:1591
+#: ../src/spacecmd/softwarechannel.py:1668
 msgid "Date format : YYYYMMDD"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1586
-#: ../src/spacecmd/softwarechannel.py:1721
-#: ../src/spacecmd/softwarechannel.py:2616
-#: ../src/spacecmd/softwarechannel.py:2659
-#: ../src/spacecmd/softwarechannel.py:2879
+#: ../src/spacecmd/softwarechannel.py:1592
+#: ../src/spacecmd/softwarechannel.py:1727
+#: ../src/spacecmd/softwarechannel.py:2622
+#: ../src/spacecmd/softwarechannel.py:2665
+#: ../src/spacecmd/softwarechannel.py:2885
 msgid "Options:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1587
+#: ../src/spacecmd/softwarechannel.py:1593
 msgid "        -p/--publish : Publish errata to the channel (don't clone)"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1616
-#: ../src/spacecmd/softwarechannel.py:1621
-#: ../src/spacecmd/softwarechannel.py:1689
-#: ../src/spacecmd/softwarechannel.py:1694
+#: ../src/spacecmd/softwarechannel.py:1622
+#: ../src/spacecmd/softwarechannel.py:1627
+#: ../src/spacecmd/softwarechannel.py:1695
+#: ../src/spacecmd/softwarechannel.py:1700
 #, python-format
 msgid "%s is an invalid date"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1634
+#: ../src/spacecmd/softwarechannel.py:1640
 msgid "No patches found between the given dates"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1641
+#: ../src/spacecmd/softwarechannel.py:1647
 #, python-format
 msgid "Publishing errata %s to %s"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1659
+#: ../src/spacecmd/softwarechannel.py:1665
 msgid ""
 "softwarechannel_listerratabydate: list errata from channelbased on a date "
 "range"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1661
+#: ../src/spacecmd/softwarechannel.py:1667
 msgid "usage: softwarechannel_listerratabydate CHANNEL BEGINDATE ENDDATE"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1707
+#: ../src/spacecmd/softwarechannel.py:1713
 msgid "No errata found between the given dates"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1718
+#: ../src/spacecmd/softwarechannel.py:1724
 msgid ""
 "softwarechannel_adderrata: Add patches from one channel into another channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1720
+#: ../src/spacecmd/softwarechannel.py:1726
 msgid "usage: softwarechannel_adderrata SOURCE DEST <ERRATA|search:XXX ...>"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1722
+#: ../src/spacecmd/softwarechannel.py:1728
 msgid "    -q/--quick : Don't display list of packages (slightly faster)"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1723
+#: ../src/spacecmd/softwarechannel.py:1729
 msgid "    -s/--skip :  Skip errata which appear to exist already in DEST"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1751
+#: ../src/spacecmd/softwarechannel.py:1757
 #, python-format
 msgid "source channel %s does not exist!"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1756
+#: ../src/spacecmd/softwarechannel.py:1762
 #, python-format
 msgid "dest channel %s does not exist!"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1809
+#: ../src/spacecmd/softwarechannel.py:1815
 msgid "No patch to add"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1828
+#: ../src/spacecmd/softwarechannel.py:1834
 msgid "Add these patches [y/N]:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1842
+#: ../src/spacecmd/softwarechannel.py:1848
 msgid "Using the old errata.clone function"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1843
+#: ../src/spacecmd/softwarechannel.py:1849
 msgid ""
 "If you have base channels for multiple OS versions, check no unexpected "
 "packages have been added"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1856
+#: ../src/spacecmd/softwarechannel.py:1862
 msgid ""
 "softwarechannel_getorgaccess: Get the org-access for the software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1857
+#: ../src/spacecmd/softwarechannel.py:1863
 msgid "usage: softwarechannel_getorgaccess [CHANNEL ...]"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1895
+#: ../src/spacecmd/softwarechannel.py:1901
 msgid ""
 "softwarechannel_setorgaccess: Set the org-access for the software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1896
+#: ../src/spacecmd/softwarechannel.py:1902
 msgid ""
 "usage : softwarechannel_setorgaccess <CHANNEL> [options])\n"
 "-d,--disable : disable org access (private, no org sharing)\n"
@@ -5535,48 +5542,48 @@ msgid ""
 "of -p ORG are allowed)"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1936
+#: ../src/spacecmd/softwarechannel.py:1942
 #, python-format
 msgid "Making org sharing public for channel : %s "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1941
+#: ../src/spacecmd/softwarechannel.py:1947
 #, python-format
 msgid "Making org sharing private for channel : %s "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1946
+#: ../src/spacecmd/softwarechannel.py:1952
 #, python-format
 msgid "Making org sharing protected for channel : %s "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1952
+#: ../src/spacecmd/softwarechannel.py:1958
 #, python-format
 msgid "Enabling %s access for channel : %s "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1957
+#: ../src/spacecmd/softwarechannel.py:1963
 #, python-format
 msgid "Disabling %s access for channel : %s "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1970
+#: ../src/spacecmd/softwarechannel.py:1976
 msgid ""
 "softwarechannel_getorgaccesstree: Get the org-access for a software base "
 "channel and its children"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:1971
+#: ../src/spacecmd/softwarechannel.py:1977
 msgid "usage: softwarechannel_getorgaccesstree [CHANNEL]"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2004
+#: ../src/spacecmd/softwarechannel.py:2010
 msgid ""
 "softwarechannel_setorgaccesstree: set the org-access for a software base "
 "channel and its children"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2005
+#: ../src/spacecmd/softwarechannel.py:2011
 msgid ""
 "usage: softwarechannel_setorgaccesstree <CHANNEL> [options])\n"
 "-d,--disable : disable org access (private, no org sharing)\n"
@@ -5585,27 +5592,27 @@ msgid ""
 "of -p ORG are allowed)"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2044
+#: ../src/spacecmd/softwarechannel.py:2050
 msgid "softwarechannel_regenerateneededcache: "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2045
+#: ../src/spacecmd/softwarechannel.py:2051
 msgid "Regenerate the needed errata and package cache for all systems"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2047
+#: ../src/spacecmd/softwarechannel.py:2053
 msgid "usage: softwarechannel_regenerateneededcache"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2061
+#: ../src/spacecmd/softwarechannel.py:2067
 msgid "softwarechannel_regenerateyumcache: "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2062
+#: ../src/spacecmd/softwarechannel.py:2068
 msgid "Regenerate the YUM cache for a software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2064
+#: ../src/spacecmd/softwarechannel.py:2070
 msgid ""
 "usage: softwarechannel_regenerateyumcache [options] <CHANNEL ...>\n"
 "\n"
@@ -5614,370 +5621,370 @@ msgid ""
 "    "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2108
+#: ../src/spacecmd/softwarechannel.py:2114
 msgid "no softwarechannel label given"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2111
+#: ../src/spacecmd/softwarechannel.py:2117
 msgid "invalid softwarechannel label "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2129
+#: ../src/spacecmd/softwarechannel.py:2135
 msgid "softwarechannel_diff: diff softwarechannel files"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2131
+#: ../src/spacecmd/softwarechannel.py:2137
 msgid "usage: softwarechannel_diff SOURCE_CHANNEL TARGET_CHANNEL"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2192
+#: ../src/spacecmd/softwarechannel.py:2198
 msgid "softwarechannel_errata_diff: diff softwarechannel files"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2194
+#: ../src/spacecmd/softwarechannel.py:2200
 msgid "usage: softwarechannel_errata_diff SOURCE_CHANNEL TARGET_CHANNEL"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2244
+#: ../src/spacecmd/softwarechannel.py:2250
 msgid "softwarechannel_sync: "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2245
+#: ../src/spacecmd/softwarechannel.py:2251
 msgid "sync the packages of two software channels"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2247
+#: ../src/spacecmd/softwarechannel.py:2253
 msgid ""
 "usage: softwarechannel_sync SOURCE_CHANNEL TARGET_CHANNEL [options])\n"
 "    -q,--quiet : quiet mode (omits the output of common packages in both "
 "channels)"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2289
+#: ../src/spacecmd/softwarechannel.py:2295
 #, python-format
 msgid "%s packages from softwarechannel %s to %s"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2308
-#: ../src/spacecmd/softwarechannel.py:2316
-#: ../src/spacecmd/softwarechannel.py:2430
-#: ../src/spacecmd/softwarechannel.py:2438
-#: ../src/spacecmd/softwarechannel.py:2570
-#: ../src/spacecmd/softwarechannel.py:2578
+#: ../src/spacecmd/softwarechannel.py:2314
+#: ../src/spacecmd/softwarechannel.py:2322
+#: ../src/spacecmd/softwarechannel.py:2436
+#: ../src/spacecmd/softwarechannel.py:2444
+#: ../src/spacecmd/softwarechannel.py:2576
+#: ../src/spacecmd/softwarechannel.py:2584
 msgid "failed to read key id"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2319
+#: ../src/spacecmd/softwarechannel.py:2325
 msgid "packages common in both channels:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2324
+#: ../src/spacecmd/softwarechannel.py:2330
 msgid "Omitting common packages in both specified channels"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2329
+#: ../src/spacecmd/softwarechannel.py:2335
 msgid "packages to add to channel \""
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2337
+#: ../src/spacecmd/softwarechannel.py:2343
 msgid "packages to remove from channel \""
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2343
-#: ../src/spacecmd/softwarechannel.py:2465
-#: ../src/spacecmd/softwarechannel.py:2595
+#: ../src/spacecmd/softwarechannel.py:2349
+#: ../src/spacecmd/softwarechannel.py:2471
+#: ../src/spacecmd/softwarechannel.py:2601
 msgid "summary:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2344
-#: ../src/spacecmd/softwarechannel.py:2345
+#: ../src/spacecmd/softwarechannel.py:2350
+#: ../src/spacecmd/softwarechannel.py:2351
 msgid " packages"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2346
+#: ../src/spacecmd/softwarechannel.py:2352
 msgid "    add    "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2347
+#: ../src/spacecmd/softwarechannel.py:2353
 msgid " packages to   "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2350
+#: ../src/spacecmd/softwarechannel.py:2356
 msgid "    remove "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2351
+#: ../src/spacecmd/softwarechannel.py:2357
 msgid " packages from "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2353
-#: ../src/spacecmd/softwarechannel.py:2473
+#: ../src/spacecmd/softwarechannel.py:2359
+#: ../src/spacecmd/softwarechannel.py:2479
 msgid "Perform these changes to channel "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2374
+#: ../src/spacecmd/softwarechannel.py:2380
 msgid "softwarechannel_errata_sync: "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2375
+#: ../src/spacecmd/softwarechannel.py:2381
 msgid "sync errata of two software channels"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2377
+#: ../src/spacecmd/softwarechannel.py:2383
 msgid "usage: softwarechannel_errata_sync SOURCE_CHANNEL TARGET_CHANNEL"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2416
+#: ../src/spacecmd/softwarechannel.py:2422
 msgid "syncing errata from softwarechannel "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2417
-#: ../src/spacecmd/softwarechannel.py:2549
+#: ../src/spacecmd/softwarechannel.py:2423
+#: ../src/spacecmd/softwarechannel.py:2555
 msgid " to "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2441
+#: ../src/spacecmd/softwarechannel.py:2447
 msgid "errata common in both channels:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2450
+#: ../src/spacecmd/softwarechannel.py:2456
 msgid "errata to add to channel \""
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2459
+#: ../src/spacecmd/softwarechannel.py:2465
 msgid "errata to remove from channel \""
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2468
-#: ../src/spacecmd/softwarechannel.py:2598
+#: ../src/spacecmd/softwarechannel.py:2474
+#: ../src/spacecmd/softwarechannel.py:2604
 msgid "    add   "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2469
+#: ../src/spacecmd/softwarechannel.py:2475
 msgid "errata to  "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2470
+#: ../src/spacecmd/softwarechannel.py:2476
 msgid "    remove"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2471
+#: ../src/spacecmd/softwarechannel.py:2477
 msgid "errata from"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2496
+#: ../src/spacecmd/softwarechannel.py:2502
 msgid "softwarechannel_errata_merge: "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2497
+#: ../src/spacecmd/softwarechannel.py:2503
 msgid "merge errata of one software channel into another"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2499
+#: ../src/spacecmd/softwarechannel.py:2505
 msgid ""
 "usage:   softwarechannel_errata_merge SOURCE_CHANNEL TARGET_CHANNEL "
 "[FROM_DATE] [TO_DATE]"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2500
+#: ../src/spacecmd/softwarechannel.py:2506
 msgid ""
 "example: softwarechannel_errata_merge OldSoftChannel NewSoftChannel "
 "2018-01-01"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2501
+#: ../src/spacecmd/softwarechannel.py:2507
 msgid ""
 "note:    Providing only FROM_DATE will merge all errata since that date."
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2502
+#: ../src/spacecmd/softwarechannel.py:2508
 msgid "note:    When no date is provided, all errata will be merged."
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2532
-#: ../src/spacecmd/softwarechannel.py:2539
+#: ../src/spacecmd/softwarechannel.py:2538
+#: ../src/spacecmd/softwarechannel.py:2545
 msgid "wrong dateformat: "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2532
-#: ../src/spacecmd/softwarechannel.py:2539
+#: ../src/spacecmd/softwarechannel.py:2538
+#: ../src/spacecmd/softwarechannel.py:2545
 msgid " please specify as: YYYY-MM-DD"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2548
+#: ../src/spacecmd/softwarechannel.py:2554
 msgid "merging errata from softwarechannel "
 msgstr ""
 
 #. pylint: disable=len-as-condition
-#: ../src/spacecmd/softwarechannel.py:2585
+#: ../src/spacecmd/softwarechannel.py:2591
 msgid "{} contains no errata which is not already present in {}"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2590
+#: ../src/spacecmd/softwarechannel.py:2596
 msgid "errata to add to channel {}: "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2596
-#: ../src/spacecmd/softwarechannel.py:2597
+#: ../src/spacecmd/softwarechannel.py:2602
+#: ../src/spacecmd/softwarechannel.py:2603
 msgid " errata"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2599
+#: ../src/spacecmd/softwarechannel.py:2605
 msgid " errata to  "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2601
+#: ../src/spacecmd/softwarechannel.py:2607
 msgid "Perform these changes to channel {} [y/N]:"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2612
+#: ../src/spacecmd/softwarechannel.py:2618
 msgid "softwarechannel_syncrepos: "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2613
+#: ../src/spacecmd/softwarechannel.py:2619
 msgid "Sync users repos for a software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2615
+#: ../src/spacecmd/softwarechannel.py:2621
 msgid "usage: softwarechannel_syncrepos <CHANNEL ...>"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2617
-#: ../src/spacecmd/softwarechannel.py:2660
+#: ../src/spacecmd/softwarechannel.py:2623
+#: ../src/spacecmd/softwarechannel.py:2666
 msgid "    -e/--no-errata : Do not sync errata"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2618
-#: ../src/spacecmd/softwarechannel.py:2661
+#: ../src/spacecmd/softwarechannel.py:2624
+#: ../src/spacecmd/softwarechannel.py:2667
 msgid "    -f/--fail : Terminate upon any error"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2619
-#: ../src/spacecmd/softwarechannel.py:2662
+#: ../src/spacecmd/softwarechannel.py:2625
+#: ../src/spacecmd/softwarechannel.py:2668
 msgid "    -k/--sync-kickstart : Create kickstartable tree"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2620
-#: ../src/spacecmd/softwarechannel.py:2663
+#: ../src/spacecmd/softwarechannel.py:2626
+#: ../src/spacecmd/softwarechannel.py:2669
 msgid "    -l/--latest : Only download latest package versions when repo syncs"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2655
+#: ../src/spacecmd/softwarechannel.py:2661
 msgid "softwarechannel_setsyncschedule: "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2656
+#: ../src/spacecmd/softwarechannel.py:2662
 msgid "Sets the repo sync schedule for a software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2658
+#: ../src/spacecmd/softwarechannel.py:2664
 msgid "usage: softwarechannel_setsyncschedule <CHANNEL> <SCHEDULE>"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2665
+#: ../src/spacecmd/softwarechannel.py:2671
 msgid ""
 "The schedule is specified in Quartz CronTrigger format without enclosing "
 "quotes."
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2666
+#: ../src/spacecmd/softwarechannel.py:2672
 msgid ""
 "For example, to set a schedule of every day at 1am, <SCHEDULE> would be 0 0 "
 "1 * * ?"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2667
+#: ../src/spacecmd/softwarechannel.py:2673
 msgid "If <SCHEDULE> is left empty, it will be disabled."
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2702
+#: ../src/spacecmd/softwarechannel.py:2708
 msgid "softwarechannel_removesyncschedule: "
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2703
+#: ../src/spacecmd/softwarechannel.py:2709
 msgid "Removes the repo sync schedule for a software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2705
+#: ../src/spacecmd/softwarechannel.py:2711
 msgid "usage: softwarechannel_removesyncschedule <CHANNEL>"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2730
+#: ../src/spacecmd/softwarechannel.py:2736
 msgid ""
 "softwarechannel_listsyncschedule: List sync schedules for all software "
 "channels"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2732
+#: ../src/spacecmd/softwarechannel.py:2738
 msgid "softwarechannel_listsyncschedule : List all channels"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2755
+#: ../src/spacecmd/softwarechannel.py:2761
 msgid "key"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2755
+#: ../src/spacecmd/softwarechannel.py:2761
 msgid "Channel Name"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2755
+#: ../src/spacecmd/softwarechannel.py:2761
 msgid "Update Schedule"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2767
+#: ../src/spacecmd/softwarechannel.py:2773
 msgid "softwarechannel_addrepo: Add a repo to a software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2768
+#: ../src/spacecmd/softwarechannel.py:2774
 msgid "usage: softwarechannel_addrepo CHANNEL REPO"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2803
+#: ../src/spacecmd/softwarechannel.py:2809
 msgid "softwarechannel_removerepo: Remove a repo from a software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2804
+#: ../src/spacecmd/softwarechannel.py:2810
 msgid "usage: softwarechannel_removerepo CHANNEL REPO"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2846
+#: ../src/spacecmd/softwarechannel.py:2852
 msgid "softwarechannel_listrepos: List the repos for a software channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2847
+#: ../src/spacecmd/softwarechannel.py:2853
 msgid "usage: softwarechannel_listrepos CHANNEL"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2870
+#: ../src/spacecmd/softwarechannel.py:2876
 msgid "No repos have been found for this channel."
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2877
+#: ../src/spacecmd/softwarechannel.py:2883
 msgid "softwarechannel_mirrorpackages: Download packages of a given channel"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2878
+#: ../src/spacecmd/softwarechannel.py:2884
 msgid "usage: softwarechannel_mirrorpackages CHANNEL"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2880
+#: ../src/spacecmd/softwarechannel.py:2886
 msgid "    -l/--latest : Only mirror latest package version"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2911
+#: ../src/spacecmd/softwarechannel.py:2917
 msgid "Skipping"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2913
+#: ../src/spacecmd/softwarechannel.py:2919
 msgid "Fetching package"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2918
+#: ../src/spacecmd/softwarechannel.py:2924
 #, python-format
 msgid "Received package %s from channel %s is broken. Content is too short"
 msgstr ""
 
-#: ../src/spacecmd/softwarechannel.py:2922
+#: ../src/spacecmd/softwarechannel.py:2928
 #, python-format
 msgid "Could not fetch package %s from channel %s"
 msgstr ""
