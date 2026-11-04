@@ -74,16 +74,27 @@ end
 def product
   return $product unless $product.nil?
 
+  cache_file = "/tmp/product_#{get_target('server').full_hostname}"
+  cached = File.read(cache_file).strip if File.exist?(cache_file)
+  return $product = cached if ['Uyuni', 'SUSE Manager'].include?(cached)
+
+  $product = detect_product
+  # Write to a temp file and rename, so a concurrent process never reads a partial file
+  File.write("#{cache_file}.#{Process.pid}", $product)
+  File.rename("#{cache_file}.#{Process.pid}", cache_file)
+  $product
+end
+
+# Determines the product type (Uyuni or SUSE Manager) based on installed patterns, raises error if undetermined.
+#
+# @return [String] The product name.
+def detect_product
   _product_raw, code = get_target('server').run('rpm -q patterns-uyuni_server', check_errors: false)
-  if code.zero?
-    $product = 'Uyuni'
-    return 'Uyuni'
-  end
+  return 'Uyuni' if code.zero?
+
   _product_raw, code = get_target('server').run('rpm -q patterns-suma_server', check_errors: false)
-  if code.zero?
-    $product = 'SUSE Manager'
-    return 'SUSE Manager'
-  end
+  return 'SUSE Manager' if code.zero?
+
   raise NotImplementedError, 'Could not determine product'
 end
 
