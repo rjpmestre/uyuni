@@ -1,9 +1,10 @@
-# Copyright (c) 2017-2025 SUSE LLC
+# Copyright (c) 2017-2026 SUSE LLC
 # Licensed under the terms of the MIT license.
 
 @scope_ssm
 @sle_minion
 @scope_visualization
+@skip_if_github_validation
 Feature: Manage a group of systems and the Systems Set Manager
 
   Scenario: Log in as org admin user
