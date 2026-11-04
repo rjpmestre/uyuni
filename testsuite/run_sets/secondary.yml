@@ -8,6 +8,7 @@
 
 # IDEMPOTENT
 
+- features/secondary/https_connection.feature
 - features/secondary/srv_users.feature
 - features/secondary/srv_menu.feature
 - features/secondary/srv_mgr_sync_list_products.feature
