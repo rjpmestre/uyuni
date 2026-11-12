@@ -17,6 +17,9 @@ repositories:
   51_GA:
     project: SUSE:SLE-15-SP7:Update:Products:MultiLinuxManager51
     repository: standard
+  51_Devel:
+    project: Devel:Galaxy:Manager:5.1
+    repository: SLE_15_SP7
 
 artifacts:
   - artifact: asm
@@ -165,7 +168,7 @@ artifacts:
   - artifact: joda-time
     repository: 15_SP2_Update
   - artifact: jose4j
-    repository: 51_GA
+    repository: 51_Devel
   - artifact: log4j-core
     jar: log4j-core.jar
     package: log4j
@@ -239,7 +242,7 @@ artifacts:
     package: redstone-xmlrpc
     repository: 51_GA
   - artifact: salt-netapi-client
-    repository: 51_GA
+    repository: 51_Devel
   - artifact: simpleclient
     package: prometheus-client-java
     jar: simpleclient-[0-9.]+
