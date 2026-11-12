@@ -2007,15 +2007,16 @@ Then(/^the word "([^']*)" does not occur more than (\d+) times in "(.*)" on "([^
 end
 
 When(/^I store the current last event id for "([^"]*)"$/) do |host|
-  add_context(:last_event_baseline, get_last_events(host).first)
+  add_context(:last_event_baseline, get_last_events(host, 50).max_by { |e| e["id"] })
 end
 
-When(/^I wait until a new "([^"]*)" event is completed for "([^"]*)"$/) do |event_summary, host|
+When(/^I wait (?:at most (\d+) seconds )?until a new "([^"]*)" event is completed for "([^"]*)"$/) do |seconds, event_summary, host|
+  timeout = seconds ? seconds.to_i : DEFAULT_TIMEOUT
   baseline = get_context(:last_event_baseline)
   raise 'No baseline event stored - did the previous scenario run the store step?' if baseline.nil?
 
   target_event = nil
-  repeat_until_timeout(message: "Waiting for new '#{event_summary}' event to be created for #{host}") do
+  repeat_until_timeout(timeout: timeout, message: "Waiting for new '#{event_summary}' event to be created for #{host}") do
     target_event =
       get_last_events(host, 10).find do |e|
         e["id"] > baseline["id"] && e["summary"].include?(event_summary)
@@ -2024,7 +2025,7 @@ When(/^I wait until a new "([^"]*)" event is completed for "([^"]*)"$/) do |even
 
     sleep 2
   end
-  wait_action_complete(target_event['id'])
+  wait_action_complete(target_event['id'], timeout: timeout)
 end
 
 When(/^I (upgrade|install) "([^"]*)" on "([^"]*)" using the API(?: from (server|server2|server3|hub|peripheral1|peripheral2))?( if needed)?$/) do |action, package, host, mgr_server, if_needed|
