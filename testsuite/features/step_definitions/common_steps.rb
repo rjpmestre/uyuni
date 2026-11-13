@@ -145,20 +145,6 @@ Then(/^the uptime for "([^"]*)" should be correct$/) do |host|
   raise ScriptError, "Expected uptime message to be one of #{valid_uptime_messages} - found '#{ui_uptime_text}'" unless check
 end
 
-Then(/^I should see several text fields$/) do
-  steps 'Then I should see a "UUID" text
-    And I should see a "Virtualization" text
-    And I should see a "Installed Products" text
-    And I should see a "Checked In" text
-    And I should see a "Registered" text
-    And I should see a "Contact Method" text
-    And I should see a "Auto Patch Update" text
-    And I should see a "Maintenance Schedule" text
-    And I should see a "Description" text
-    And I should see a "Location" text
-  '
-end
-
 # events
 
 When(/^I wait until event "([^"]*)" is completed$/) do |event|
@@ -198,7 +184,7 @@ When(/^I wait until I see the event "([^"]*)" completed during last minute, refr
     current_minute = now.strftime('%H:%M')
     previous_minute = (now - 60).strftime('%H:%M')
     begin
-      break if find(:xpath, "//a[contains(text(),'#{event}')]/../..//td[4]/time[contains(text(),'#{current_minute}') or contains(text(),'#{previous_minute}')]/../../td[3]/a[1]", wait: 1)
+      break if find(:xpath, "//a[contains(text(),'#{event}')]/../..//td/time[contains(text(),'#{current_minute}') or contains(text(),'#{previous_minute}')]/../../td[3]/a[1]", wait: 1)
     rescue Capybara::ElementNotFound
       # ignored - pending actions cannot be found
     end
@@ -218,7 +204,7 @@ When(/^I follow the event "([^"]*)" completed during last minute$/) do |event|
   now = Time.now
   current_minute = now.strftime('%H:%M')
   previous_minute = (now - 60).strftime('%H:%M')
-  xpath_query = "//a[contains(text(), '#{event}')]/../..//td[4]/time[contains(text(),'#{current_minute}') or contains(text(),'#{previous_minute}')]/../../td[3]/a[1]"
+  xpath_query = "//a[contains(text(), '#{event}')]/../..//td/time[contains(text(),'#{current_minute}') or contains(text(),'#{previous_minute}')]/../../td[3]/a[1]"
   # Use a Playwright locator instead of caching a Capybara element: the events table can
   # re-render between find and click (previous step polls until the event completes), and
   # capybara-playwright-driver raises StaleReferenceError on a detached cached node.

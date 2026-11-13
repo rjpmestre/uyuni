@@ -22,7 +22,15 @@ Then(/^"([^"]*)" should have a FQDN$/) do |host|
   resolution_time = end_time.to_i - initial_time.to_i
   raise ScriptError, 'cannot determine hostname' unless return_code.zero?
   raise ScriptError, "name resolution for #{node.full_hostname} took too long (#{resolution_time} seconds)" unless resolution_time <= 2
-  raise ScriptError, 'hostname is not fully qualified' unless result == node.full_hostname
+
+  # Uyuni and MLM require "hostname -f" to return a FQDN on the host.
+  # The podman-based CI uses short names inside the container,
+  # so we only check that when the target is itself a FQDN (includes at least a dot).
+  # We also don't check in the case of an IP address.
+  next unless node.target.include?('.') && !node.target.match?(/\A[\d.]+\z/)
+
+  raise ScriptError, "hostname is not fully qualified: #{result}" unless result.include?('.')
+  raise ScriptError, "hostname -f returns #{result} instead of #{node.target}" unless result == node.target
 end
 
 Then(/^reverse resolution should work for "([^"]*)"$/) do |host|
@@ -429,7 +437,8 @@ end
 When(/^I wait until all synchronized channels have solved their dependencies(?: on (server|server2|server3|hub|peripheral1|peripheral2))?$/) do |host|
   host ||= 'server'
   add_context('channels_failed_without_solv_file', [])
-  channels_to_wait_solv_file = get_context('channels_to_wait_solv_file').uniq
+  # The context is unset when the preceding sync step failed before registering any channel
+  channels_to_wait_solv_file = (get_context('channels_to_wait_solv_file') || []).uniq
   accumulated_timeout = get_context('channels_timeout')
   checking_rate = 10
 
@@ -1233,7 +1242,7 @@ When(/^I create the bootstrap repository for "([^"]*)" on (?:the server|(server2
   # proxy, proxy2 and proxy3 share the 'proxy' channel entries; the proxy's base channel follows
   # the proxy's own OS, not the server's.
   host = host_transactional?(host) ? 'proxy' : 'proxy_nontransactional' if host.match?(/^proxy\d*$/)
-  base_channel = BASE_CHANNEL_BY_CLIENT[product][host]
+  base_channel = BASE_CHANNEL_BY_CLIENT[product][BOOTSTRAP_CLIENT_BY_CLIENT.fetch(host, host)]
   channel = CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL[product][base_channel]
   parent_channel = PARENT_CHANNEL_LABEL_TO_SYNC_BY_BASE_CHANNEL[product][base_channel]
   get_target(target).wait_while_process_running('mgr-create-bootstrap-repo')
@@ -1998,15 +2007,16 @@ Then(/^the word "([^']*)" does not occur more than (\d+) times in "(.*)" on "([^
 end
 
 When(/^I store the current last event id for "([^"]*)"$/) do |host|
-  add_context(:last_event_baseline, get_last_events(host).first)
+  add_context(:last_event_baseline, get_last_events(host, 50).max_by { |e| e["id"] })
 end
 
-When(/^I wait until a new "([^"]*)" event is completed for "([^"]*)"$/) do |event_summary, host|
+When(/^I wait (?:at most (\d+) seconds )?until a new "([^"]*)" event is completed for "([^"]*)"$/) do |seconds, event_summary, host|
+  timeout = seconds ? seconds.to_i : DEFAULT_TIMEOUT
   baseline = get_context(:last_event_baseline)
   raise 'No baseline event stored - did the previous scenario run the store step?' if baseline.nil?
 
   target_event = nil
-  repeat_until_timeout(message: "Waiting for new '#{event_summary}' event to be created for #{host}") do
+  repeat_until_timeout(timeout: timeout, message: "Waiting for new '#{event_summary}' event to be created for #{host}") do
     target_event =
       get_last_events(host, 10).find do |e|
         e["id"] > baseline["id"] && e["summary"].include?(event_summary)
@@ -2015,7 +2025,7 @@ When(/^I wait until a new "([^"]*)" event is completed for "([^"]*)"$/) do |even
 
     sleep 2
   end
-  wait_action_complete(target_event['id'])
+  wait_action_complete(target_event['id'], timeout: timeout)
 end
 
 When(/^I (upgrade|install) "([^"]*)" on "([^"]*)" using the API(?: from (server|server2|server3|hub|peripheral1|peripheral2))?( if needed)?$/) do |action, package, host, mgr_server, if_needed|
