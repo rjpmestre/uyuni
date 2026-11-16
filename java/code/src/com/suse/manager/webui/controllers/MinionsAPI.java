@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015--2025 SUSE LLC
+ * Copyright (c) 2015--2026 SUSE LLC
  *
  * This software is licensed to you under the GNU General Public License,
  * version 2 (GPLv2). There is NO WARRANTY for this software, express or
@@ -439,7 +439,7 @@ public class MinionsAPI {
             Action action = createSupportDataAction(user, server, scheduleRequest);
             taskomaticApi.scheduleActionExecution(action);
 
-            return success(response, ResultJson.success(action.getId().intValue()));
+            return success(response, ResultJson.success(action.getId().intValue()), new TypeToken<>() { });
         }
         catch (TaskomaticApiException ex) {
             LOG.error("Unable to schedule taskomatic execution for support data action", ex);
@@ -834,7 +834,7 @@ public class MinionsAPI {
             );
 
             Long result = actionChain != null ? actionChain.getId() : scheduledActions.get(0).getId();
-            return success(response, ResultJson.success(result));
+            return success(response, ResultJson.success(result), new TypeToken<>() { });
         }
         catch (RuntimeException | TaskomaticApiException | NoInstalledProductException | DistUpgradePaygException ex) {
             LOG.error("Unable to schedule product migration action", ex);
