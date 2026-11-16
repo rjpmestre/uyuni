@@ -1,4 +1,4 @@
-# Copyright (c) 2015-2025 SUSE LLC
+# Copyright (c) 2015-2026 SUSE LLC
 # Licensed under the terms of the MIT license.
 
 ### This file contains the definitions for all steps concerning the API.
@@ -317,7 +317,7 @@ When(/^I create an activation key with id "([^"]*)", description "([^"]*)"(?:, b
   raise ScriptError, 'Key creation failed' if activation_key.nil?
   raise ScriptError, 'Bad key name' unless activation_key == "1-#{id}"
 
-  success = $api_test.activationkey.set_details(
+  success = $api_test.activationkey.details_set?(
     activation_key,
     description,
     base_channel_label,
