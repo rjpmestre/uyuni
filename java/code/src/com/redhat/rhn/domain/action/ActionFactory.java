@@ -91,7 +91,10 @@ import org.hibernate.Session;
 import org.hibernate.query.Query;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -124,6 +127,7 @@ public class ActionFactory extends HibernateFactory {
      * but I wanted to retain that comment with regard to this value.
      */
     public static final Long REMAINING_TRIES = 10L;
+    public static final long REBOOT_WINDOW_MINUTES = 5;
 
 
     private ActionFactory() {
@@ -338,6 +342,40 @@ public class ActionFactory extends HibernateFactory {
             return list.get(0).getParentAction();
         }
         return null;
+    }
+
+    /**
+     * Find the servers where the given action must wait for a reboot. This is the case when another reboot action
+     * has been picked up but is not completed yet. For actions other than a reboot, a queued reboot action
+     * that is due within {@link #REBOOT_WINDOW_MINUTES} minutes blocks as well, so the action cannot be lost
+     * by the restart.
+     * @param serverIds the ids of the servers to check
+     * @param action the action that is about to be executed
+     * @return the ids of the servers where the action has to wait
+     */
+    public static Set<Long> findServerIdsWaitingForReboot(Collection<Long> serverIds, Action action) {
+        if (serverIds.isEmpty()) {
+            return Set.of();
+        }
+
+        boolean includeQueuedReboots = !TYPE_REBOOT.equals(action.getActionType());
+        Date queuedRebootsUntil = Date.from(Instant.now().plus(REBOOT_WINDOW_MINUTES, ChronoUnit.MINUTES));
+        return new HashSet<>(getSession().createQuery("""
+                        SELECT sa.server.id FROM ServerAction sa
+                        WHERE sa.server.id IN (:serverIds)
+                          AND sa.parentAction.id <> :actionId
+                          AND sa.parentAction.actionType.label = 'reboot.reboot'
+                          AND (sa.status.id = :pickedUpId
+                               OR (:includeQueued = true
+                                   AND sa.status.id = :queuedId
+                                   AND sa.parentAction.earliestAction < :queuedUntil))""", Long.class)
+                .setParameter("serverIds", serverIds)
+                .setParameter("actionId", action.getId())
+                .setParameter("pickedUpId", ActionFactory.STATUS_PICKED_UP.getId())
+                .setParameter("queuedId", ActionFactory.STATUS_QUEUED.getId())
+                .setParameter("includeQueued", includeQueuedReboots)
+                .setParameter("queuedUntil", queuedRebootsUntil)
+                .list());
     }
 
     /**
