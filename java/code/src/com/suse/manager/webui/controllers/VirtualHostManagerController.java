@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015 SUSE LLC
+ * Copyright (c) 2015--2026 SUSE LLC
  *
  * This software is licensed to you under the GNU General Public License,
  * version 2 (GPLv2). There is NO WARRANTY for this software, express or
@@ -7,10 +7,6 @@
  * FOR A PARTICULAR PURPOSE. You should have received a copy of GPLv2
  * along with this software; if not, see
  * http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
- *
- * Red Hat trademarks are not licensed under GPLv2. No permission is
- * granted to use or replicate Red Hat trademarks that are incorporated
- * in this software or its documentation.
  */
 
 package com.suse.manager.webui.controllers;
@@ -157,7 +153,7 @@ public class VirtualHostManagerController {
      */
     public static Object getSingle(Request req, Response res, User user) {
         return withVirtualHostManager(req, res, user,
-                VirtualHostManagerController::getJsonDetails);
+                VirtualHostManagerController::getJsonDetails, new TypeToken<>() { });
     }
 
     /**
@@ -214,7 +210,7 @@ public class VirtualHostManagerController {
      */
     public static String getNodes(Request request, Response response, User user) {
         return withVirtualHostManager(request, response, user,
-                VirtualHostManagerController::getJsonNodes);
+                VirtualHostManagerController::getJsonNodes, new TypeToken<>() { });
     }
 
     /**
@@ -296,7 +292,7 @@ public class VirtualHostManagerController {
                 return ResultJson.success();
             }
             return ResultJson.error(errors);
-        });
+        }, new TypeToken<>() { });
     }
 
     /**
@@ -389,7 +385,7 @@ public class VirtualHostManagerController {
                     Map<String, Object>  map = new Yaml().loadAs(fi, Map.class);
                     if (map.get("contexts") instanceof List) {
                         List<Map<String, Object>> contexts =
-                                (List<Map<String, Object>>)map.get("contexts");
+                                (List<Map<String, Object>>) map.get("contexts");
                         contextNames = contexts.stream()
                                 .map(ctx -> (String)ctx.get("name"))
                                 .collect(Collectors.toList());
@@ -401,14 +397,14 @@ public class VirtualHostManagerController {
                         kubeconfigPath + ": " + e.getMessage());
             }
             return ResultJson.success(contextNames);
-        });
+        }, new TypeToken<>() { });
     }
 
     private static <T> String withVirtualHostManager(Request request,
                                                  Response response,
                                                  User user,
-                                                 Function<VirtualHostManager, ResultJson<T>>
-                                                         operation) {
+                                                 Function<VirtualHostManager, ResultJson<T>> operation,
+                                                 TypeToken<T> type) {
         Long storeId;
         try {
             storeId = Long.parseLong(request.params("id"));
@@ -424,10 +420,10 @@ public class VirtualHostManagerController {
             ResultJson<T> result = operation.apply(vhm);
 
             if (result.isSuccess()) {
-                return result(response, HttpStatus.SC_OK, result, new TypeToken<>() { });
+                return result(response, HttpStatus.SC_OK, result, type);
             }
             else {
-                return result(response, HttpStatus.SC_INTERNAL_SERVER_ERROR, result, new TypeToken<>() { });
+                return result(response, HttpStatus.SC_INTERNAL_SERVER_ERROR, result, type);
             }
         }
         catch (IllegalArgumentException e) {
@@ -600,7 +596,7 @@ public class VirtualHostManagerController {
         return withVirtualHostManager(req, res, user, vhm -> {
             getFactory().delete(vhm);
             return ResultJson.success();
-        });
+        }, new TypeToken<>() { });
     }
 
     /**
@@ -627,7 +623,7 @@ public class VirtualHostManagerController {
             }
 
             return ResultJson.success();
-        });
+        }, new TypeToken<>() { });
     }
 
     /**
@@ -697,7 +693,7 @@ public class VirtualHostManagerController {
         }).collect(Collectors.toList());
     }
 
-    private static ResultJson getJsonDetails(VirtualHostManager vhm) {
+    private static ResultJson<JsonObject> getJsonDetails(VirtualHostManager vhm) {
         JsonObject json = new JsonObject();
         json.addProperty("id", vhm.getId());
         json.addProperty("label", vhm.getLabel());
@@ -716,7 +712,7 @@ public class VirtualHostManagerController {
     }
 
 
-    private static ResultJson getJsonNodes(VirtualHostManager vhm) {
+    private static ResultJson<JsonArray> getJsonNodes(VirtualHostManager vhm) {
         JsonArray list = new JsonArray();
 
         vhm.getServers().stream().map(srv -> {

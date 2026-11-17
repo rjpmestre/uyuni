@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 SUSE LLC
+ * Copyright (c) 2024--2026 SUSE LLC
  *
  * This software is licensed to you under the GNU General Public License,
  * version 2 (GPLv2). There is NO WARRANTY for this software, express or
@@ -60,7 +60,7 @@ public class SecretHolderTest {
             fail("secret should be a hex string");
         }
         catch (IllegalArgumentException e) {
-            assertContains(e.getMessage(), "Odd number of characters.");
+            assertContains(e.getMessage(), "Odd number of characters");
         }
     }
 }

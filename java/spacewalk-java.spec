@@ -60,7 +60,7 @@
 %endif
 
 Name:           spacewalk-java
-Version:        5.1.34
+Version:        5.1.35
 Release:        0
 Summary:        Java web application files for %{productprettyname}
 License:        GPL-2.0-only
@@ -151,7 +151,7 @@ BuildRequires:  woodstox-core
 BuildRequires:  stax2-api
 BuildRequires:  xalan-j2
 BuildRequires:  xmlsec
-BuildRequires:  (google-gson >= 2.2.4 with google-gson < 2.10.0)
+BuildRequires:  google-gson
 BuildRequires:  mvn(org.apache.velocity:velocity-engine-core) >= 2.2
 BuildRequires:  mvn(org.hibernate:hibernate-c3p0)
 BuildRequires:  mvn(org.hibernate:hibernate-core)
@@ -241,7 +241,7 @@ Requires:       xalan-j2 >= 2.6.0
 Requires:       xerces-j2
 Requires:       xmlsec
 Requires:       (/sbin/unix2_chkpwd or /usr/sbin/unix2_chkpwd)
-Requires:       (google-gson >= 2.2.4 with google-gson < 2.10.0)
+Requires:       google-gson
 Requires:       mvn(org.apache.tomcat:tomcat-servlet-api) > 8
 Requires:       mvn(org.hibernate:hibernate-c3p0)
 Requires:       mvn(org.hibernate:hibernate-core)
