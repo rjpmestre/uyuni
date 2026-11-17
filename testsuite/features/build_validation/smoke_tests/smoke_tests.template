@@ -70,6 +70,7 @@ Feature: Smoke tests for <client>
 # The openSUSE Leap 16.1 channels carry no errata, so there is nothing to install on those clients.
 # The SLES and SLES for SAP 16.1 releases have no relevant patch yet.
 @skip_for_debian
+@skip_for_raspios13
 @skip_for_amazon2023
 @skip_for_ubuntu
 @skip_for_rhel7
