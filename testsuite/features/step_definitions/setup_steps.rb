@@ -366,10 +366,10 @@ Then(/^I should see the toggler "([^"]*)"$/) do |target_status|
   case target_status
   when 'enabled'
     xpath = '//i[contains(@class, \'fa-toggle-on\')]'
-    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath)
+    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath, match: :first)
   when 'disabled'
     xpath = '//i[contains(@class, \'fa-toggle-off\')]'
-    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath)
+    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath, match: :first)
   else
     raise NotImplementedError, 'Invalid target status.'
   end
@@ -379,10 +379,13 @@ When(/^I click on the "([^"]*)" toggler$/) do |target_status|
   case target_status
   when 'enabled'
     xpath = '//i[contains(@class, \'fa-toggle-on\')]'
-    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath).click
+    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath, match: :first).click
   when 'disabled'
     xpath = '//i[contains(@class, \'fa-toggle-off\')]'
-    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath).click
+    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath, match: :first).click
+  when 'Test mode'
+    xpath = '//span[contains(@class, \'btn\')][span[normalize-space()=\'Test mode\']]'
+    raise ScriptError, "xpath: #{xpath} not found" unless find(:xpath, xpath, match: :first).click
   else
     raise NotImplementedError, 'Invalid target status.'
   end
