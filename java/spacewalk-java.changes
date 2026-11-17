@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Nov 17 11:32:35 CET 2026 - antonio.garofalo@suse.com
+
+- version 5.1.35-0
+  * CVE-2026-109921: Check that the system can be accessed before
+    using its pillar (bsc#1290236)
+  * Remove gson version constraint
+  * Update java dependencies
+
+-------------------------------------------------------------------
 Fri Oct 23 14:19:06 CEST 2026 - antonio.garofalo@suse.com
 
 - version 5.1.34-0
