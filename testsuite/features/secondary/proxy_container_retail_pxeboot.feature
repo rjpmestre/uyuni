@@ -135,13 +135,13 @@ Feature: PXE boot a Retail terminal behind a containerized proxy
 #  maybe in the future we can rename the interfaces directly in sumaform
 @uyuni @pxeboot_bootstrap
   Scenario: PXE boot the PXE boot minion
-    When I reboot the Retail terminal "pxeboot_minion" through the interface "ens4"
+    When I reboot the Retail terminal "pxeboot_minion"
     And I wait at most 180 seconds until Salt master sees "pxeboot_minion" as "unaccepted"
     And I accept "pxeboot_minion" key in the Salt master
 
 @susemanager @pxeboot_bootstrap
   Scenario: PXE boot the PXE boot minion
-    When I reboot the Retail terminal "pxeboot_minion" through the interface "eth1"
+    When I reboot the Retail terminal "pxeboot_minion"
     And I wait at most 180 seconds until Salt master sees "pxeboot_minion" as "unaccepted"
     And I accept "pxeboot_minion" key in the Salt master
 
