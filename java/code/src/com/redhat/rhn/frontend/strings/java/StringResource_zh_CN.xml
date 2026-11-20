@@ -12136,6 +12136,10 @@ To amend this situation, please add SCC credentials &lt;a href="/rhn/admin/setup
         </context-group>
         <target state="final">已应用&lt;strong&gt;外围服务器&lt;/strong&gt;类型。</target>
       </trans-unit>
-    </body>
+    <trans-unit id="event.rbsmigrationmoreentries" xml:space="preserve">
+        <source>...and {0} more entries</source>
+      <target state="new"/>
+  </trans-unit>
+      </body>
   </file>
 </xliff>

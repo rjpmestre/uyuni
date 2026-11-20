@@ -12136,6 +12136,10 @@ Ak chcete túto situáciu napraviť, pridajte prihlasovacie údaje SCC &lt;a hre
         </context-group>
         <target state="translated">Bol použitý typ &lt;strong&gt;periférneho servera&lt;/strong&gt;.</target>
       </trans-unit>
-    </body>
+    <trans-unit id="event.rbsmigrationmoreentries" xml:space="preserve">
+        <source>...and {0} more entries</source>
+      <target state="new"/>
+  </trans-unit>
+      </body>
   </file>
 </xliff>

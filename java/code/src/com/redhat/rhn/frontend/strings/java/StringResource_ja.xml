@@ -12131,6 +12131,10 @@ To amend this situation, please add SCC credentials &lt;a href="/rhn/admin/setup
         </context-group>
         <target state="final">&lt;strong&gt;周辺機器サーバ&lt;/strong&gt; タイプが適用されました。</target>
       </trans-unit>
-    </body>
+    <trans-unit id="event.rbsmigrationmoreentries" xml:space="preserve">
+        <source>...and {0} more entries</source>
+      <target state="new"/>
+  </trans-unit>
+      </body>
   </file>
 </xliff>
