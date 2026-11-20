@@ -30012,20 +30012,20 @@ given channel.</source>
         </context-group>
         <target state="translated">오류가 발생하면 동기화를 중지하세요.</target>
       </trans-unit>
-      <trans-unit id="channel.delete.jsp.actkeysheader" xml:space="preserve">
+      <trans-unit id="channel.delete.jsp.actkeysheader" xml:space="preserve" approved="yes">
         <source>Activation Keys</source>
         <context-group name="ctx">
           <context context-type="sourcefile">/rhn/channels/manage/Delete.do</context>
         </context-group>
-        <target state="translated">활성화 키</target>
+        <target state="final">활성화 키</target>
       </trans-unit>
-      <trans-unit id="channel.delete.jsp.actkeysparagraph" xml:space="preserve">
+      <trans-unit id="channel.delete.jsp.actkeysparagraph" xml:space="preserve" approved="yes">
         <source>Channel deletion will remove any Activation Key that has {0} as a base channel.
          </source>
         <context-group name="ctx">
           <context context-type="sourcefile">/rhn/channels/manage/Delete.do</context>
         </context-group>
-        <target state="translated">채널을 삭제하면 {0} 베이스 채널을 가진 활성화 키가 제거됩니다.
+        <target state="final">채널을 삭제하면 {0} 베이스 채널을 가진 활성화 키가 제거됩니다.
          </target>
       </trans-unit>
       <trans-unit id="channel.delete.jsp.actkeysaffected" xml:space="preserve" approved="yes">
@@ -30046,13 +30046,13 @@ given channel.</source>
         <source>Calculate CLM Differences</source>
         <target state="final">CLM 차이 계산</target>
       </trans-unit>
-    <trans-unit id="pkg.lock.message.lockmissingpkg" xml:space="preserve">
+      <trans-unit id="pkg.lock.message.lockmissingpkg" xml:space="preserve">
         <source>Failed to lock selected packages. Can't find one of the packages to lock.</source>
-            <context-group name="ctx">
+        <context-group name="ctx">
           <context context-type="sourcefile">/rhn/systems/details/packages/LockPackages.do</context>
         </context-group>
-      <target state="new"/>
-  </trans-unit>
-      </body>
+        <target state="new"/>
+      </trans-unit>
+    </body>
   </file>
 </xliff>
