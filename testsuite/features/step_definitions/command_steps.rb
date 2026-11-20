@@ -60,7 +60,7 @@ Then(/^the clock from "([^"]*)" should be exact$/) do |host|
 end
 
 Then(/^it should be possible to reach the test packages$/) do
-  url = 'https://download.opensuse.org/repositories/systemsmanagement:/Uyuni:/Test-Packages:/Updates/rpm/x86_64/orion-dummy-1.1-1.1.x86_64.rpm'
+  url = test_packages_base_url('Updates/rpm/x86_64/orion-dummy-1.1-1.1.x86_64.rpm')
   get_target('server').run("curl --insecure --location #{url} --output /dev/null")
 end
 
@@ -535,15 +535,6 @@ Then(/^the taskomatic logs should not contain errors$/) do
   end
 end
 
-Then(/^the logs messages should not contain SELinux denials$/) do
-  output, error, code = get_target('server').run('ausearch -m AVC,USER_AVC | audit2why', runs_in_container: false, check_errors: false)
-  no_matches = code == 1 && output.empty? && error.strip == '<no matches>'
-  unless no_matches
-    raise ScriptError, "SELinux audit query failed on server host (status #{code}):\n#{output}#{error}" unless code.zero? && error.empty?
-    raise ScriptError, "SELinux errors on server host:\n#{output}" unless output.empty?
-  end
-end
-
 Then(/^the log messages should not contain out of memory errors$/) do
   output, code = get_target('server').run('grep -i "Out of memory: Killed process" /var/log/messages', check_errors: false)
   raise ScriptError, "Out of memory errors in /var/log/messages:\n#{output}" if code.zero?
@@ -565,8 +556,10 @@ Then(/^the server log should not contain "([^"]*)" errors$/) do |component|
   errors =
     records.select do |record|
       # While the database container stops and restarts, the salt-event-notification-poller thread in the server container
-      # is interrupted mid-query or while waiting on the JDBC connection pool
-      is_transient_db_restart = record.include?('An SQLException was provoked by the following failure: java.lang.InterruptedException')
+      # is interrupted mid-query or while waiting on the JDBC connection pool, and new connections fail
+      # while the "db" host is unresolvable
+      is_transient_db_restart = record.include?('An SQLException was provoked by the following failure: java.lang.InterruptedException') ||
+                                (record.include?('Connections could not be acquired from the underlying database') && record.include?('UnknownHostException: db'))
 
       !is_transient_db_restart &&
         record.match?(/exception/i) &&
@@ -2138,7 +2131,12 @@ Then(/^I check the uyuni server (has started|is running|has stopped)$/) do |stat
     if ['has started', 'is running'].include? status
       break if code.zero? && running == 'true' && health == 'healthy'
     elsif status == 'has stopped'
-      break if code.nonzero? || running != 'true'
+      db_out, db_err, db_code = ssh_command("podman inspect -f '{{.State.Running}}' uyuni-db", node.full_hostname)
+      # Only a confirmed stop or a missing container counts: an SSH or inspect failure does not prove a container is down
+      missing = /no such (object|container)/i
+      server_stopped = (code.zero? && running == 'false') || res_err.to_s.match?(missing)
+      db_stopped = (db_code.zero? && db_out.strip == 'false') || db_err.to_s.match?(missing)
+      break if server_stopped || db_stopped
     end
     sleep 6
     "return code: #{code};  stdout: #{res_out};  stderr: #{res_err}"

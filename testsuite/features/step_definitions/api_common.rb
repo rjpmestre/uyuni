@@ -1,4 +1,4 @@
-# Copyright (c) 2015-2025 SUSE LLC
+# Copyright (c) 2015-2026 SUSE LLC
 # Licensed under the terms of the MIT license.
 
 ### This file contains the definitions for all steps concerning the API.
@@ -159,10 +159,7 @@ When(/^I delete user "([^"]*)"$/) do |user|
 end
 
 When(/^I make sure "([^"]*)" is not present$/) do |user|
-  $api_test.user.list_users
-           .map { |u| u['login'] }
-           .select { |l| l == user }
-           .each { $api_test.user.delete(user) }
+  $api_test.user.delete(user) if $api_test.user.exists?(user)
 end
 
 When(/^I call user\.remove_role\(\) on "([^"]*)" with the role "([^"]*)"$/) do |luser, rolename|
@@ -171,7 +168,7 @@ end
 
 Given(/^I create a user with name "([^"]*)" and password "([^"]*)"(?: with roles "([^"]*)")?/) do |user, password, roles_string|
   Credentials.login_as(user, password)
-  next if $api_test.user.list_users.to_s.include? user
+  next if $api_test.user.exists?(user)
 
   begin
     $api_test.user.create(user, password, user, user, 'galaxy-noise@localhost')
@@ -302,14 +299,43 @@ Then(/^I should get some activation keys$/) do
   raise ScriptError if $api_test.activationkey.get_activation_keys_count < 1
 end
 
-When(/^I create an activation key with id "([^"]*)", description "([^"]*)" and limit of (\d+)$/) do |id, dscr, limit|
-  key = $api_test.activationkey.create(id, dscr, '', limit.to_i)
-  raise ScriptError, 'Key creation failed' if key.nil?
-  raise ScriptError, 'Bad key name' if key != "1-#{id}"
+When(/^I create an activation key with id "([^"]*)", description "([^"]*)"(?:, base channel "([^"]*)")?(?:, limit of (\d+))?(?: and contact method "([^"]*)")?$/) do |id, description, base_channel_label, usage_limit_str, contact_method|
+  base_channel_label ||= ''
+  contact_method     ||= 'default'
+  usage_limit        = usage_limit_str.nil? ? 10 : usage_limit_str.to_i
+
+  activation_key = $api_test.activationkey.create(
+    id,
+    description,
+    base_channel_label,
+    usage_limit
+  )
+
+  raise ScriptError, 'Key creation failed' if activation_key.nil?
+  raise ScriptError, 'Bad key name' unless activation_key == "1-#{id}"
+
+  success = $api_test.activationkey.details_set?(
+    activation_key,
+    description,
+    base_channel_label,
+    usage_limit,
+    contact_method
+  )
+
+  raise 'Failed to set activation key details' unless success
+end
+
+When(/^I set the entitlements of the activation key "([^"]*)" to "([^"]*)"$/) do |activation_key, entitlements|
+  entitlements_array = entitlements.split(',').map(&:strip).reject(&:empty?)
+  $api_test.activationkey.set_entitlement(activation_key, entitlements_array)
 end
 
 Then(/^I should get the new activation key "([^"]*)"$/) do |activation_key|
   raise ScriptError unless $api_test.activationkey.verified?(activation_key)
+end
+
+Then(/^the activation key "([^"]*)" should not exist$/) do |activation_key|
+  raise ScriptError, "Activation key #{activation_key} still exists" if $api_test.activationkey.verified?(activation_key)
 end
 
 When(/^I delete the activation key "([^"]*)"$/) do |activation_key|

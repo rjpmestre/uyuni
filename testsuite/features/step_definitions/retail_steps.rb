@@ -180,6 +180,8 @@ When(/^I reboot the (Retail|Cobbler) terminal "([^"]*)" through the interface "(
   end
   mac = mac.tr(':', '')
   hex = (("#{mac[0..5]}fffe#{mac[6..11]}").to_i(16) ^ 0x0200000000000000).to_s(16)
+  # /tmp may be cleared by a reboot, so this must run before the file injection
+  ensure_expect_on_proxy
 
   proxy = get_target('proxy')
   ipv6 = "fe80::#{hex[0..3]}:#{hex[4..7]}:#{hex[8..11]}:#{hex[12..15]}%#{proxy.private_interface}"
@@ -210,7 +212,7 @@ When(/^I bootstrap pxeboot minion via bootstrap script on the proxy$/) do
 end
 
 When(/^I accept key of pxeboot minion in the Salt master$/) do
-  get_target('server').run('salt-key -y --accept=pxeboot.example.org')
+  get_target('server').run("salt-key -y --accept=#{get_system_name('pxeboot_minion')}")
 end
 
 When(/^I install the GPG key of the test packages repository on the PXE boot minion$/) do
