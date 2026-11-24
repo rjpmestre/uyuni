@@ -643,7 +643,7 @@ def extract_logs_from_node(node, host)
     `mkdir logs` unless Dir.exist?('logs')
     success = file_extract(node, "/tmp/#{node.full_hostname}-logs.tar.xz", "logs/#{node.full_hostname}-logs.tar.xz")
     raise ScriptError, 'Download log archive failed' unless success
-  rescue RuntimeError => e
+  rescue RuntimeError, ScriptError => e
     $stdout.puts e.message
   end
 end
