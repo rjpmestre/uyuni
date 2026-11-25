@@ -1,6 +1,7 @@
-# Copyright (c) 2022-2024 SUSE LLC.
+# Copyright (c) 2022-2026 SUSE LLC.
 # Licensed under the terms of the MIT license.
 
+require_relative 'namespaces/access'
 require_relative 'namespaces/actionchain'
 require_relative 'namespaces/activationkey'
 require_relative 'namespaces/api'
@@ -36,6 +37,7 @@ class ApiTest
   #
   # @param host [String] The target host ('server', 'server2', 'server3', ...).
   def initialize(host)
+    @access = NamespaceAccess.new(self)
     @actionchain = NamespaceActionchain.new(self)
     @activationkey = NamespaceActivationkey.new(self)
     @api = NamespaceApi.new(self)
@@ -65,6 +67,7 @@ class ApiTest
     end
   end
 
+  attr_reader :access
   attr_reader :actionchain
   attr_reader :activationkey
   attr_reader :api
