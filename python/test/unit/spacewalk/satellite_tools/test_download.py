@@ -10,7 +10,7 @@
 # along with this software; if not, see
 # http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
 
-from mock import Mock, patch
+from mock import MagicMock, Mock, patch
 from queue import Queue
 
 from spacewalk.satellite_tools.download import (
@@ -120,10 +120,11 @@ def test_reposync_threaded_downloader_multi_queue_accumulates_failed_pkgs():
     )
 
     # pylint: disable-next=invalid-name
-    DB_CFG = Mock()
-    DB_CFG.REPOSYNC_TIMEOUT = 1
-    DB_CFG.REPOSYNC_MINRATE = 1
-    DB_CFG.REPOSYNC_DOWNLOAD_THREADS = 1
+    CFG = MagicMock()
+    CFG.__enter__.return_value = CFG
+    CFG.REPOSYNC_TIMEOUT = 1
+    CFG.REPOSYNC_MINRATE = 1
+    CFG.REPOSYNC_DOWNLOAD_THREADS = 1
 
     # pylint: disable-next=unused-argument
     def mock_file_obj(url, filename, opts, curl, parent):
@@ -140,7 +141,7 @@ def test_reposync_threaded_downloader_multi_queue_accumulates_failed_pkgs():
         "spacewalk.satellite_tools.download.ThreadedDownloader._validate",
         return_value=True,
     ), patch(
-        "spacewalk.satellite_tools.download.DB_CFG", DB_CFG
+        "spacewalk.satellite_tools.download.cfg_component", return_value=CFG
     ):
         td = ThreadedDownloader(retries=0, force=True)
         td.add(params_fail)
