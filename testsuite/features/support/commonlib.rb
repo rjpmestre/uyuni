@@ -446,6 +446,26 @@ def deb_host?(name)
   %w[debian ubuntu].include? os_family
 end
 
+# Determines the major version of the operating system of a given host name.
+#
+# @param name [String] the host name to check
+# @return [Integer] the major version, for example 10 for Rocky Linux 10.0
+# @raise [ScriptError] if the OS version of the host is unknown
+def os_major_version(name)
+  major = get_target(name).os_version.to_s[/\A\d+/]
+  raise ScriptError, "Cannot determine the OS major version of #{name}" if major.nil?
+
+  major.to_i
+end
+
+# Determines if the Red Hat-like minion is deployed and runs the given major version or a newer one.
+#
+# @param ver [Integer] the minimum major version, for example 10 for Rocky Linux 10
+# @return [Boolean] true if the Red Hat-like minion runs that major version or a newer one
+def rhlike_minion_version_equals_or_higher?(ver = 10)
+  ENV.key?(get_env_var_with_fallback('rhlike_minion')) && os_major_version('rhlike_minion') >= ver.to_i
+end
+
 # Checks if a repository exists.
 #
 # @param repo [String] The name of the repository to check.
