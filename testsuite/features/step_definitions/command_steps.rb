@@ -381,8 +381,7 @@ When(/^I remove the mgr-sync cache file$/) do
 end
 
 When(/^I refresh SCC$/) do
-  refresh_timeout = 600
-  get_target('server').run('echo -e "admin\nadmin\n" | mgr-sync refresh', timeout: refresh_timeout)
+  refresh_scc
 end
 
 When(/^I execute mgr-sync refresh$/) do
@@ -958,9 +957,9 @@ When(/^I (enable|disable) (the repositories|repository) "([^"]*)" on this "([^"]
       cmd = "#{cmd} && " unless cmd.empty?
       cmd =
         if action == 'enable'
-          "#{cmd}sed -i 's/enabled=.*/enabled=1/g' /etc/yum.repos.d/#{repo}.repo"
+          "#{cmd}grep -q '^\\[#{repo}\\]' /etc/yum.repos.d/*.repo && sed -i '/^\\[#{repo}\\]/,/^\\[/ s/enabled=.*/enabled=1/g' /etc/yum.repos.d/*.repo"
         else
-          "#{cmd}sed -i 's/enabled=.*/enabled=0/g' /etc/yum.repos.d/#{repo}.repo"
+          "#{cmd}grep -q '^\\[#{repo}\\]' /etc/yum.repos.d/*.repo && sed -i '/^\\[#{repo}\\]/,/^\\[/ s/enabled=.*/enabled=0/g' /etc/yum.repos.d/*.repo"
         end
     end
   when /^ubuntu/, /^debian/

@@ -79,7 +79,7 @@ Feature: PXE boot a terminal with Cobbler and containerized proxy
 @uyuni @pxeboot_bootstrap
   Scenario: PXE boot the PXE boot minion
     When I set the default PXE menu entry to the target profile on the "server"
-    And I reboot the Cobbler terminal "pxeboot_minion" through the interface "ens4"
+    And I reboot the Cobbler terminal "pxeboot_minion"
     And I wait for "60" seconds
     And I set the default PXE menu entry to the local boot on the "server"
     # Observed: the key shows up well within 600 seconds; the former 1200 was about 2.7 times too long
@@ -89,7 +89,7 @@ Feature: PXE boot a terminal with Cobbler and containerized proxy
 @susemanager @pxeboot_bootstrap
   Scenario: PXE boot the PXE boot minion
     When I set the default PXE menu entry to the target profile on the "server"
-    And I reboot the Cobbler terminal "pxeboot_minion" through the interface "eth1"
+    And I reboot the Cobbler terminal "pxeboot_minion"
     And I wait for "60" seconds
     And I set the default PXE menu entry to the local boot on the "server"
     # Observed: the key shows up well within 600 seconds; the former 1200 was about 2.7 times too long

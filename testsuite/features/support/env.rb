@@ -170,7 +170,8 @@ Capybara.automatic_label_click = true
 # on the first download. Setting it both fixes that and gives the driver a directory to auto-save to.
 Capybara.save_path = ENV.fetch('DOWNLOAD_DIR', '/tmp/downloads')
 Capybara.app_host = "https://#{ENV.fetch('SERVER', nil)}"
-Capybara.server_port = 8888 + ENV['TEST_ENV_NUMBER'].to_i
+# CAPYBARA_PORT_OFFSET keeps concurrent parallel_cucumber runs (one per secondary family) on distinct ports.
+Capybara.server_port = 8888 + ENV.fetch('CAPYBARA_PORT_OFFSET', 0).to_i + ENV['TEST_ENV_NUMBER'].to_i
 $stdout.puts "Capybara APP Host: #{Capybara.app_host}:#{Capybara.server_port}"
 
 # enable minitest assertions in steps
@@ -1020,6 +1021,11 @@ end
 Before('@skip_for_rhel10_like') do |scenario|
   rhel10_minion_tags = %w[@alma10_minion @alma10_sshminion @liberty10_minion @liberty10_sshminion @oracle10_minion @oracle10_sshminion @rhel10_minion @rhel10_sshminion @rocky10_minion @rocky10_sshminion]
   skip_this_scenario if rhel10_minion_tags.any? { |tag| scenario.source_tag_names.include?(tag) }
+end
+
+# skip tests if the Red Hat-like minion runs EL10 or newer
+Before('@skip_if_rhlike_el10') do
+  skip_this_scenario if rhlike_minion_version_equals_or_higher?(10)
 end
 
 # do some tests only if we have SCC credentials

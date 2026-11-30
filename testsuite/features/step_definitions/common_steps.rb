@@ -297,6 +297,15 @@ When(/^I attach the file "(.*)" to "(.*)"$/) do |path, field|
   attach_file(field, canonical_path)
 end
 
+When(/^I enter the SSG datastream path of "([^"]*)" as "([^"]*)"$/) do |host, field|
+  fill_in(field, with: "/usr/share/xml/scap/ssg/content/ssg-rhel#{os_major_version(host)}-ds.xml", fill_options: { clear: :backspace })
+end
+
+Then(/^I should see the RHEL version of "([^"]*)" in the scan results$/) do |host|
+  text = "RHEL-#{os_major_version(host)}"
+  raise ScriptError, "Text '#{text}' not found" unless check_text?(text)
+end
+
 When(/^I refresh the metadata for "([^"]*)"$/) do |host|
   node = get_target(host)
   os_family = node.os_family

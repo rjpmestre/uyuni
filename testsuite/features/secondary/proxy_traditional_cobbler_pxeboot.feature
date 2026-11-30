@@ -98,7 +98,7 @@ Feature: PXE boot a terminal with Cobbler and traditional proxy
 
   Scenario: PXE boot the PXE boot minion
     When I set the default PXE menu entry to the target profile on the "proxy"
-    And I reboot the Cobbler terminal "pxeboot_minion" through the interface "ens4"
+    And I reboot the Cobbler terminal "pxeboot_minion"
     And I wait for "60" seconds
     And I set the default PXE menu entry to the local boot on the "proxy"
     And I wait at most 1200 seconds until Salt master sees "pxeboot_minion" as "unaccepted"
