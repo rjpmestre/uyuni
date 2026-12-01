@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Mon Nov 30 17:12:46 CET 2026 - antonio.garofalo@suse.com
+
+- version 5.1.36-0
+  * CVE-2026-127179: Fix unauthenticated arbitrary file read via
+    path traversal in kickstart tree downloads (bsc#1290956)
+
+-------------------------------------------------------------------
 Tue Nov 17 11:32:35 CET 2026 - antonio.garofalo@suse.com
 
 - version 5.1.35-0
