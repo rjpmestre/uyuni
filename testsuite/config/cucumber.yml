@@ -24,6 +24,7 @@ openscap: --tags @scope_openscap
 power_management: --tags @scope_power_management
 project_lotus: --tags @scope_project_lotus
 proxy: --tags @scope_proxy
+rbac: --tags @scope_rbac
 recurring_actions: --tags @scope_recurring_actions
 reportdb: --tags @scope_reportdb
 res: --tags @scope_res
