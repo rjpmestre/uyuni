@@ -243,6 +243,7 @@ popd
 install -m 0750 salt-broker/salt-broker %{buildroot}/%{_bindir}/
 mkdir -p %{buildroot}/%{_sysconfdir}/salt/
 install -m 0644 salt-broker/broker %{buildroot}/%{_sysconfdir}/salt/
+install -d -m 750 %{buildroot}/%{_sysconfdir}/salt/broker.d
 install -d -m 755 %{buildroot}/%{_unitdir}/
 install -D -m 444 salt-broker/salt-broker.service %{buildroot}/%{_unitdir}/salt-broker.service
 
@@ -361,6 +362,7 @@ fi
 %{_unitdir}/salt-broker.service
 %{_sbindir}/rcsalt-broker
 %config(noreplace) %{_sysconfdir}/salt/broker
+%dir %{_sysconfdir}/salt/broker.d
 
 %files broker
 %defattr(-,root,root)

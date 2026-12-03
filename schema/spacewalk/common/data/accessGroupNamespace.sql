@@ -101,7 +101,7 @@ INSERT INTO access.accessGroupNamespace
 -- Namespace: software.distro
 -- Namespace: software.list
 -- Namespace: software.search
--- Permit to all
+-- Permit to all, except channel managers/subscribers
 INSERT INTO access.accessGroupNamespace
     SELECT ag.id, ns.id
     FROM access.accessGroup ag, access.namespace ns
@@ -109,6 +109,24 @@ INSERT INTO access.accessGroupNamespace
         ns.namespace = 'software.distro' OR
         ns.namespace = 'software.list' OR
         ns.namespace = 'software.search')
+    AND ns.namespace NOT IN (
+        'software.details.managers',
+        'software.details.subscribers'
+    )
+    ON CONFLICT DO NOTHING;
+
+-- Namespace: software.details.managers
+-- Namespace: software.details.subscribers
+-- Permit 'modify' to 'channel_admin'
+INSERT INTO access.accessGroupNamespace
+    SELECT ag.id, ns.id
+    FROM access.accessGroup ag, access.namespace ns
+    WHERE ag.label = 'channel_admin'
+    AND ns.namespace IN (
+        'software.details.managers',
+        'software.details.subscribers'
+    )
+    AND ns.access_mode = 'W'
     ON CONFLICT DO NOTHING;
 
 -- Namespace: software.manage.*
@@ -124,6 +142,23 @@ INSERT INTO access.accessGroupNamespace
         ns.namespace LIKE 'patches.manage.%' OR
         ns.namespace = 'patches.clone' OR
         ns.namespace = 'users.channels')
+    ON CONFLICT DO NOTHING;
+
+-- Namespace: software.details.managers
+-- Namespace: software.details.subscribers
+-- Namespace: software.manage.managers
+-- Namespace: software.manage.subscribers
+-- Permit 'view' to all
+INSERT INTO access.accessGroupNamespace
+    SELECT ag.id, ns.id
+    FROM access.accessGroup ag, access.namespace ns
+    WHERE ns.namespace IN (
+        'software.details.managers',
+        'software.details.subscribers',
+        'software.manage.managers',
+        'software.manage.subscribers'
+    )
+    AND ns.access_mode = 'R'
     ON CONFLICT DO NOTHING;
 
 -- Namespace: systems.ansible
