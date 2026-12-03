@@ -4,19 +4,33 @@
 
 <bean:message key="channel.jsp.subscribers.message"/>
 
+<c:set var="canModify" value="${false}"/>
+<rhn:require acl="authorized_for(${writeNamespace}, W) or user_can_admin_channel()"
+             mixins="com.redhat.rhn.common.security.acl.ChannelAclHandler">
+    <c:set var="canModify" value="${true}"/>
+</rhn:require>
 
 <rl:listset name="subscriberSet">
     <rhn:csrf />
 
     <rl:list>
 
-        <rl:decorator name="SelectableDecorator"/>
+        <c:if test="${canModify}">
+            <rl:decorator name="SelectableDecorator"/>
+        </c:if>
         <rl:decorator name="PageSizeDecorator"/>
 
         <c:if test='${not current.disabled}'>
-        <rl:selectablecolumn value="${current.id}"
-            selected="${current.selected}">
-        </rl:selectablecolumn>
+            <c:if test="${canModify}">
+                <rl:selectablecolumn value="${current.id}"
+                    selected="${current.selected}">
+                </rl:selectablecolumn>
+            </c:if>
+            <c:if test="${not canModify}">
+                <rl:column>
+                    <input type="checkbox" disabled="1" ${current.selected ? 'checked="1"' : ''} />
+                </rl:column>
+            </c:if>
         </c:if>
         <c:if test='${current.disabled}'>
             <rl:column>
@@ -57,12 +71,14 @@
 
     </rl:list>
 
-    <hr />
-    <div class="text-right">
-        <html:submit styleClass="btn btn-default" property="dispatch">
-                <bean:message key="message.Update" />
-        </html:submit>
-    </div>
+    <c:if test="${canModify}">
+        <hr />
+        <div class="text-right">
+            <html:submit styleClass="btn btn-default" property="dispatch">
+                    <bean:message key="message.Update" />
+            </html:submit>
+        </div>
+    </c:if>
     <rhn:submitted/>
 
 </rl:listset>
