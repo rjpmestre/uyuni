@@ -51,7 +51,8 @@ Feature: CVE audit with OVAL data
 
   # A sync that refreshes nothing deletes the OVAL vulnerability data. A live sync (23:00) may have run before this feature.
   Scenario: Start without OVAL data
-    When I clear the OVAL sources of the server
+    When I enable the use of OVAL data by the CVE audit
+    And I clear the OVAL sources of the server
     And I follow the left menu "Admin > Task Schedules"
     And I follow "oval-data-sync-default"
     And I follow "oval-data-sync-bunch"
@@ -262,6 +263,7 @@ Feature: CVE audit with OVAL data
 
   Scenario: Cleanup: restore the OVAL sources of the server
     When I restore the OVAL sources of the server
+    And I disable the use of OVAL data by the CVE audit
 
   Scenario: Cleanup: remove the vulnerable packages
     When I disable repository "test_repo_rpm_pool" on this "sle_minion" without error control

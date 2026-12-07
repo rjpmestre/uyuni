@@ -736,18 +736,18 @@ def oval_use_fixture(definitions, host)
 end
 
 # Enables or disables the use of OVAL data by the CVE audit, as documented: java.cve_audit.enable_oval_metadata in
-# /etc/rhn/rhn.conf, then a restart of Tomcat and Taskomatic. The default is enabled, so enabling removes the override.
+# /etc/rhn/rhn.conf, then a restart of Tomcat and Taskomatic. The default is disabled on 5.1, so enabling writes the setting and disabling removes it.
 # Does nothing when the setting already has the requested value.
 #
 # @param enabled [Boolean] Whether the CVE audit must use OVAL data.
 def oval_set_metadata_audit(enabled)
   server = get_target('server')
   key = 'java.cve_audit.enable_oval_metadata'
-  disabled, _code = server.run("grep -c '^#{key}[[:space:]]*=[[:space:]]*false' /etc/rhn/rhn.conf", check_errors: false)
-  return if enabled == disabled.to_i.zero?
+  active, _code = server.run("grep -c '^#{key}[[:space:]]*=[[:space:]]*true' /etc/rhn/rhn.conf", check_errors: false)
+  return if enabled == active.to_i.positive?
 
   server.run("sed -i '/^#{key}/d' /etc/rhn/rhn.conf")
-  server.run("echo '#{key} = false' >> /etc/rhn/rhn.conf") unless enabled
+  server.run("echo '#{key} = true' >> /etc/rhn/rhn.conf") if enabled
   server.run('systemctl restart tomcat taskomatic')
   # Tomcat answers the login page once the web application and the API are up
   repeat_until_timeout(timeout: 300, message: 'Tomcat did not come back after the restart') do
