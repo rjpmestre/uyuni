@@ -357,7 +357,7 @@ After('@oval_fixture') do |scenario|
   # ScriptError, which is not a StandardError.
   {
     'put back the CPE of the systems' => -> { oval_restore_cpes },
-    'enable the use of OVAL data by the CVE audit' => -> { oval_set_metadata_audit(true) },
+    'disable the use of OVAL data by the CVE audit' => -> { oval_set_metadata_audit(false) },
     'restore the OVAL sources' => -> { oval_restore_sources },
     'delete the OVAL data' => -> { oval_delete_all_data }
   }.each do |action, helper|
