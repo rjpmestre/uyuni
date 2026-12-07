@@ -1,6 +1,7 @@
 # Copyright (c) 2019-2025 SUSE LLC
 # Licensed under the terms of the MIT license.
 
+@skip_if_reference
 Feature: Do not let Taskomatic tasks interfere with our CI tests
 
   Scenario: Log in as admin user

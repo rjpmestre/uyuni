@@ -1,6 +1,7 @@
 # Copyright (c) 2023-2026 SUSE LLC
 # Licensed under the terms of the MIT license.
 
+@reference
 Feature: Synchronize extra products in the products page of the Setup Wizard
 
 @scc_credentials
