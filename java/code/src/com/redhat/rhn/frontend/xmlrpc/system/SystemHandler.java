@@ -8964,6 +8964,7 @@ public class SystemHandler extends BaseHandler {
      * @apidoc.doc Set pillar data of a system.
      * @apidoc.param #session_key()
      * @apidoc.param #param("int", "systemId")
+     * @apidoc.param #param("string", "category")
      * @apidoc.param #param("struct", "pillarData")
      * @apidoc.returntype #return_int_success()
      */
@@ -8972,7 +8973,7 @@ public class SystemHandler extends BaseHandler {
             throw new NoSuchSystemException();
         }
         Optional<MinionServer> opt = MinionServerFactory.lookupById(systemId.longValue());
-        if (!opt.isPresent()) {
+        if (opt.isEmpty()) {
             throw new NoSuchSystemException();
         }
         MinionServer minion = opt.get();
@@ -8997,7 +8998,8 @@ public class SystemHandler extends BaseHandler {
      *
      * @apidoc.doc Set pillar data of a system.
      * @apidoc.param #session_key()
-     * @apidoc.param #param("int", "systemId")
+     * @apidoc.param #param("string", "minionId")
+     * @apidoc.param #param("string", "category")
      * @apidoc.param #param("struct", "pillarData")
      * @apidoc.returntype #return_int_success()
      */
