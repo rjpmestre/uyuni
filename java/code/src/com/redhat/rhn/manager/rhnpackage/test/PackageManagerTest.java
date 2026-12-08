@@ -41,11 +41,14 @@ import com.redhat.rhn.domain.rhnpackage.PackageEvrFactory;
 import com.redhat.rhn.domain.rhnpackage.PackageExtraTagsKeys;
 import com.redhat.rhn.domain.rhnpackage.PackageFactory;
 import com.redhat.rhn.domain.rhnpackage.PackageName;
+import com.redhat.rhn.domain.rhnpackage.PackageSource;
 import com.redhat.rhn.domain.rhnpackage.test.PackageCapabilityTest;
 import com.redhat.rhn.domain.rhnpackage.test.PackageEvrFactoryTest;
 import com.redhat.rhn.domain.rhnpackage.test.PackageNameTest;
 import com.redhat.rhn.domain.rhnpackage.test.PackageTest;
 import com.redhat.rhn.domain.role.RoleFactory;
+import com.redhat.rhn.domain.rpm.SourceRpm;
+import com.redhat.rhn.domain.rpm.SourceRpmTest;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.test.ServerFactoryTest;
 import com.redhat.rhn.domain.user.User;
@@ -652,5 +655,24 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
         tag1.setName(name);
         HibernateFactory.getSession().save(tag1);
         return tag1;
+    }
+
+    @Test
+    public void testListCustomSourcePackagesFilteredByName() {
+        SourceRpm alpha = SourceRpmTest.createTestSourceRpm();
+        SourceRpm omega = SourceRpmTest.createTestSourceRpm();
+        PackageSource alphaSource = PackageTest.createTestPackageSource(alpha, user.getOrg());
+        TestUtils.persist(alphaSource);
+        TestUtils.persist(PackageTest.createTestPackageSource(omega, user.getOrg()));
+
+        PageControl pc = new PageControl();
+        pc.setStart(1);
+        pc.setFilter(true);
+        pc.setFilterColumn("nvrea");
+        pc.setFilterData(alpha.getName());
+
+        DataResult<PackageOverview> result = PackageManager.listCustomPackages(user.getOrg().getId(), true, pc);
+
+        assertEquals(List.of(alphaSource.getId()), result.stream().map(PackageOverview::getId).toList());
     }
 }
