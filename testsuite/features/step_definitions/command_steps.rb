@@ -639,13 +639,13 @@ end
 When(/^I extract the log files from all our active nodes$/) do
   # Only the declared hosts, one alias per machine (e.g. hub is server, peripheral1 is server2)
   hosts = ENV_VAR_BY_HOST.keys - %w[localhost salt_migration_minion]
-  hosts = hosts.select { |host| ENV.key?(env_var_for_host(host)) }.uniq { |host| ENV.fetch(env_var_for_host(host)) }
+  hosts = hosts.select { |host| ENV.key?(ENV_VAR_BY_HOST[host]) }.uniq { |host| ENV.fetch(ENV_VAR_BY_HOST[host]) }
   hosts.each do |host|
     node = get_target(host)
     $stdout.puts "Host: #{host}"
     $stdout.puts "Node: #{node.full_hostname}"
     extract_logs_from_node(node, host)
-  rescue StandardError => e
+  rescue StandardError, ScriptError => e
     $stdout.puts "⚠️ WARN: Skipping log extraction for host #{host}: #{e.message}"
   end
 end

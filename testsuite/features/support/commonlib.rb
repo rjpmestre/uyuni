@@ -654,9 +654,10 @@ end
 def extract_logs_from_node(node, host)
   begin
     os_family = node.os_family.to_s
-    if os_family.match?(/^opensuse/) && !$is_gh_validation && !transactional_system?(host)
+    transactional = !os_family.empty? && transactional_system?(host)
+    if os_family.match?(/^opensuse/) && !$is_gh_validation && !transactional
       node.run('zypper --non-interactive install tar')
-    elsif transactional_system?(host)
+    elsif transactional
       node.run('transactional-update --continue -n pkg install tar')
     end
     node.run('journalctl > /var/log/messages', check_errors: false)
