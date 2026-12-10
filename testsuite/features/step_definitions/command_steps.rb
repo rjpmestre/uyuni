@@ -584,9 +584,9 @@ When(/^I restore the OVAL sources of the server$/) do
   oval_restore_sources
 end
 
-# The product never deletes OVAL platforms: without this, the minion stays "covered by OVAL" for later features
-When(/^I delete the OVAL platforms of the server that have no vulnerability data$/) do
-  oval_delete_platforms_without_data
+# Manager 5.1 never deletes OVAL data and platforms: without this, the minion stays "covered by OVAL" for later features
+When(/^I delete the OVAL data of the server$/) do
+  oval_delete_all_data
 end
 
 Then(/^the server log should not contain "([^"]*)" errors$/) do |component|

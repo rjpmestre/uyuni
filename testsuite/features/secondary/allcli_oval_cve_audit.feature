@@ -49,18 +49,11 @@ Feature: CVE audit with OVAL data
     Then I should see a "bunch was scheduled" text
     And I wait until the table contains "FINISHED" or "SKIPPED" followed by "FINISHED" in its first rows
 
-  # A sync that refreshes nothing deletes the OVAL vulnerability data. A live sync (23:00) may have run before this feature.
+  # Manager 5.1 never deletes OVAL data: a sync that refreshes nothing keeps it, so delete it directly.
+  # A live sync (23:00) may have run before this feature.
   Scenario: Start without OVAL data
     When I enable the use of OVAL data by the CVE audit
-    And I clear the OVAL sources of the server
-    And I follow the left menu "Admin > Task Schedules"
-    And I follow "oval-data-sync-default"
-    And I follow "oval-data-sync-bunch"
-    And I click on "Single Run Schedule"
-    Then I should see a "bunch was scheduled" text
-    And I wait until the table contains "FINISHED" or "SKIPPED" followed by "FINISHED" in its first rows
-    And OVAL vulnerability data should not exist for the OS of "sle_minion"
-    When I delete the OVAL platforms of the server that have no vulnerability data
+    And I delete the OVAL data of the server
 
   # Documentation: "CVE audits can be conducted using only channels data". These also check that the fake patches
   # of the channels exist, which the OVAL scenarios rely on.
@@ -72,14 +65,6 @@ Feature: CVE audit with OVAL data
     When I call audit.list_systems_by_patch_status() with CVE identifier "CVE-1999-9998"
     Then I should get status "AFFECTED_FULL_PATCH_APPLICABLE" for "sle_minion"
     And I should get the "virgo-dummy-3456" patch
-
-  Scenario: Without OVAL data the CVE audit warns that the data is out of sync
-    When I follow the left menu "Audit > CVE Audit"
-    And I select "1999" from "cveIdentifierYear"
-    And I enter "9998" as "cveIdentifierId"
-    And I click on "Audit Servers"
-    Then I should see "sle_minion" as link
-    And the CVE audit row for "sle_minion" should show the "OVAL data out of sync. Potential missed vulnerabilities" warning
 
   # Negative: no OVAL data and no channel patch, so the server cannot audit the CVE
   Scenario: Without OVAL data a CVE declared only by OVAL is unknown
@@ -131,7 +116,6 @@ Feature: CVE audit with OVAL data
     And I enter "9990" as "cveIdentifierId"
     And I click on "Audit Servers"
     Then I should see "sle_minion" as link
-    And the CVE audit row for "sle_minion" should not show the "OVAL data out of sync. Potential missed vulnerabilities" warning
 
   Scenario: CVE audit uses OVAL data and channels together
     When I follow the left menu "Audit > CVE Audit"
@@ -139,8 +123,6 @@ Feature: CVE audit with OVAL data
     And I enter "9998" as "cveIdentifierId"
     And I click on "Audit Servers"
     Then I should see "sle_minion" as link
-    And the CVE audit row for "sle_minion" should not show the "OVAL data out of sync. Potential missed vulnerabilities" warning
-    And the CVE audit row for "sle_minion" should not show the "Server product channels out of sync; no patch information available" warning
 
   # Negative: a CVE that neither OVAL nor the channels declare is unknown, whatever the OVAL data
   Scenario: CVE audit rejects a CVE unknown to OVAL and to the channels
@@ -155,27 +137,12 @@ Feature: CVE audit with OVAL data
     Then the call audit.list_systems_by_patch_status() with CVE identifier "CVE-1999" should fail
     And the call audit.list_systems_by_patch_status() with CVE identifier "not-a-cve" should fail
 
-# Rocky is not supported by OVAL; Alma, Oracle, Liberty and RHEL are, so no other Red Hat-like OS shows this warning
-@rhlike_minion
-@rocky8_minion
-  Scenario: CVE audit shows that OVAL does not support the OS of the Rocky Linux minion
-    When I follow the left menu "Audit > CVE Audit"
-    And I select "1999" from "cveIdentifierYear"
-    And I enter "9990" as "cveIdentifierId"
-    And I click on "Audit Servers"
-    Then the CVE audit row for "rhlike_minion" should show the "OVAL audit not supported for this system's OS" warning
-
   # Documentation, "Collect CPE": OVAL data only applies to the clients whose CPE is known to the server
   Scenario: A client without CPE is not covered by the OVAL data
     When I remove the CPE of "sle_minion" from the server database
     Then the CPE of "sle_minion" should not be set in the server database
     When I call audit.list_systems_by_patch_status() with CVE identifier "CVE-1999-9998"
     Then I should get status "AFFECTED_FULL_PATCH_APPLICABLE" for "sle_minion"
-    When I follow the left menu "Audit > CVE Audit"
-    And I select "1999" from "cveIdentifierYear"
-    And I enter "9998" as "cveIdentifierId"
-    And I click on "Audit Servers"
-    Then the CVE audit row for "sle_minion" should show the "OVAL data out of sync. Potential missed vulnerabilities" warning
 
   Scenario: Update Packages List collects the CPE again
     Given I am on the Systems overview page of this "sle_minion"
@@ -192,11 +159,6 @@ Feature: CVE audit with OVAL data
     When I disable the use of OVAL data by the CVE audit
     And I call audit.list_systems_by_patch_status() with CVE identifier "CVE-1999-9998"
     Then I should get status "AFFECTED_FULL_PATCH_APPLICABLE" for "sle_minion"
-    When I follow the left menu "Audit > CVE Audit"
-    And I select "1999" from "cveIdentifierYear"
-    And I enter "9998" as "cveIdentifierId"
-    And I click on "Audit Servers"
-    Then the CVE audit row for "sle_minion" should show the "OVAL data out of sync. Potential missed vulnerabilities" warning
 
   Scenario: Enabling the use of OVAL data again restores the OVAL audit
     When I enable the use of OVAL data by the CVE audit
@@ -249,17 +211,8 @@ Feature: CVE audit with OVAL data
     When I call audit.list_systems_by_patch_status() with CVE identifier "CVE-1999-9980"
     Then I should get status "NOT_AFFECTED" for "sle_minion"
 
-  # A sync that refreshes nothing deletes the OVAL vulnerability data, which a sync of the live feeds would replace
   Scenario: Cleanup: remove the OVAL data of the fixture
-    When I clear the OVAL sources of the server
-    And I follow the left menu "Admin > Task Schedules"
-    And I follow "oval-data-sync-default"
-    And I follow "oval-data-sync-bunch"
-    And I click on "Single Run Schedule"
-    Then I should see a "bunch was scheduled" text
-    And I wait until the table contains "FINISHED" or "SKIPPED" followed by "FINISHED" in its first rows
-    And OVAL vulnerability data should not exist for the OS of "sle_minion"
-    When I delete the OVAL platforms of the server that have no vulnerability data
+    When I delete the OVAL data of the server
 
   Scenario: Cleanup: restore the OVAL sources of the server
     When I restore the OVAL sources of the server

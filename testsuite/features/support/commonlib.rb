@@ -769,13 +769,6 @@ def oval_restore_sources
   server.run("rm -f #{OVAL_FIXTURE_PATH} /var/cache/rhn/ovals/#{File.basename(OVAL_FIXTURE_PATH)}")
 end
 
-# Deletes the OVAL platforms no vulnerability row refers to. A sync deletes old vulnerability rows but never the
-# platforms, and a platform matching the CPE of a system makes the CVE audit consider that system covered by OVAL.
-def oval_delete_platforms_without_data
-  query = 'DELETE FROM suseOVALPlatform p WHERE NOT EXISTS (SELECT 1 FROM suseOVALPlatformVulnerable v WHERE v.platform_id = p.id)'
-  get_target('server').run("echo \"#{query}\" | spacewalk-sql -")
-end
-
 # Deletes every OVAL vulnerable package, vulnerability and platform row, children first. Used when a scenario of the
 # fixture feature fails, so that the clients are not left covered by OVAL data for the features that run next.
 def oval_delete_all_data
