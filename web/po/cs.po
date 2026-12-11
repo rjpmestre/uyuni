@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 21:39+0100\n"
+"POT-Creation-Date: 2026-12-11 09:42+0100\n"
 "PO-Revision-Date: 2024-08-22 17:47+0000\n"
 "Last-Translator: Aleš Kastner <alkas@volny.cz>\n"
 "Language-Team: Czech <https://l10n.opensuse.org/projects/uyuni/web/cs/>\n"
@@ -341,7 +341,7 @@ msgstr "Vybrat plán"
 #: ../html/src/components/large-text-attachment.tsx:195
 #: ../html/src/components/panels/CreatorPanel.tsx:124
 #: ../html/src/manager/admin/password-policy/password-policy.tsx:115
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:195
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:200
 #: ../html/src/manager/minion/ansible/edit-ansible-path.tsx:15
 #: ../html/src/manager/minion/ansible/edit-ansible-vars-modal.tsx:98
 #: ../html/src/manager/minion/ansible/new-ansible-path.tsx:33
@@ -409,7 +409,7 @@ msgstr "Opravdu chcete {action} vybrané položky {name}? (Vybráno {count} polo
 #: ../html/src/manager/admin/access-control/access-group-tab-container.tsx:48
 #: ../html/src/manager/admin/setup/proxy/proxy.tsx:56
 #: ../html/src/manager/appstreams/changes-confirm-appstreams.tsx:62
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:182
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:187
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:128
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:106
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:107
@@ -437,7 +437,7 @@ msgstr "Zrušit"
 #: ../html/src/components/table/search.example.tsx:23
 #: ../html/src/manager/admin/payg/payg.tsx:70
 #: ../html/src/manager/admin/payg/payg.tsx:71
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:163
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:168
 #: ../html/src/manager/content-management/list-filters/list-filters.tsx:154
 #: ../html/src/manager/content-management/list-filters/list-filters.tsx:229
 #: ../html/src/manager/content-management/project/project.tsx:106
@@ -773,7 +773,7 @@ msgstr "Název kanálu"
 #: ../html/src/components/table/nested-data.example.tsx:56
 #: ../html/src/manager/admin/setup/products/products.tsx:590
 #: ../html/src/manager/admin/setup/products/products.tsx:973
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:169
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:189
 #: ../html/src/manager/images/image-view-packages.tsx:50
 #: ../html/src/manager/minion/ptf/ptf-column-definition.tsx:22
 msgid "Architecture"
@@ -1785,11 +1785,11 @@ msgstr "Filtrovat dle názvu balíčku"
 
 #: ../html/src/components/package/PackageListActionScheduler.tsx:215
 #: ../html/src/components/package/PackageListActionScheduler.tsx:247
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:156
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:165
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:175
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:270
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:316
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:176
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:185
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:195
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:296
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:350
 #: ../html/src/manager/images/image-view-packages.tsx:49
 #: ../html/src/manager/minion/packages/package-states.tsx:340
 msgid "Package Name"
@@ -2231,7 +2231,7 @@ msgid "Peripheral Server"
 msgstr "Periferní server"
 
 #: ../html/src/components/systems.tsx:102
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:197
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:219
 msgid "Security Advisory"
 msgstr "Bezpečnostní poradenství"
 
@@ -2270,7 +2270,7 @@ msgid "not equal to"
 msgstr "nesestaveno"
 
 #: ../html/src/components/table/NumericSearchField.tsx:62
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:142
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:160
 msgid "Matcher"
 msgstr "Párovač"
 
@@ -4007,53 +4007,59 @@ msgstr "Filtr aktualizován úspěšně"
 msgid "Filter created successfully"
 msgstr "Filtr vytvořen úspěšně"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:122
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:127
 msgid "Filter Details"
 msgstr "Podrobnosti filtru"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:122
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:127
 msgid "Create a new filter"
 msgstr "Vytvořit nový filtr"
 
-#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:169
+#: ../html/src/manager/content-management/list-filters/filter-edit.tsx:174
 msgid "Filter deleted successfully"
 msgstr "Filtr odebrán úspěšně"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:76
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:44
+#, fuzzy
+#| msgid "Minimum 4 characters"
+msgid "Must not exceed {max} characters."
+msgstr "Aspoň čtyři znaky"
+
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:90
 msgid "Bear in mind that all the associated projects need to be rebuilt after a filter update"
 msgstr "Mějte na paměti, že všechny přidružené projekty je třeba po aktualizaci filtru znovu sestavit"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:84
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:100
 msgid "Filter Name"
 msgstr "Název filtru"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:94
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:112
 msgid "Prefix"
 msgstr "Předpona"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:97
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:115
 msgid "The prefix will be prepended to the name of every individual filter created by the template"
 msgstr "K názvu každého jednotlivého filtru vytvořeného šablonou bude připravena předpona"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:111
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:129
 msgid "Use a template"
 msgstr "Použijte šablonu"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:118
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:136
 msgid "Use a manual filter"
 msgstr "Použijte manuální filtr"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:129
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:147
 msgid "Filter Type"
 msgstr "Typ filtru"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:166
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:176
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:186
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:196
 msgid "Epoch"
 msgstr "Epocha"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:167
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:177
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:187
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:197
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:104
 #: ../html/src/manager/content-management/shared/components/panels/environment-lifecycle/environment-view.tsx:47
 #: ../html/src/manager/content-management/shared/components/panels/promote/promote.tsx:79
@@ -4064,37 +4070,37 @@ msgstr "Epocha"
 msgid "Version"
 msgstr "Verze"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:168
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:178
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:188
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:198
 msgid "Release"
 msgstr "Vydání"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:185
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:207
 msgid "Advisory name"
 msgstr "Název poradenství"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:198
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:220
 msgid "Bug Fix Advisory"
 msgstr "Rady k opravě chyb"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:199
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:221
 msgid "Product Enhancement Advisory"
 msgstr "Poradenství k vylepšení produktu"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:201
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:223
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:168
 msgid "Advisory Type"
 msgstr "Typ poradenství"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:215
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:237
 msgid "The stored issue date is in an invalid format. Please select a valid date and save the filter."
 msgstr ""
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:224
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:246
 msgid "Issued"
 msgstr "Vydáno"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:235
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:257
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:69
 #: ../html/src/manager/content-management/shared/components/panels/build/build.tsx:134
 #: ../html/src/manager/images/image-build.tsx:414
@@ -4104,49 +4110,49 @@ msgstr "Vydáno"
 msgid "Build"
 msgstr "Sestavení"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:245
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:269
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:174
 #: ../html/src/manager/images/image-view-patches.tsx:95
 msgid "Synopsis"
 msgstr "Synopse"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:257
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:281
 msgid "Reboot Required"
 msgstr "Vyžaduje se restart"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:258
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:282
 msgid "Package Manager Restart Required"
 msgstr "Vyžaduje se restart správce balíčků"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:261
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:285
 msgid "Advisory Keywords"
 msgstr "Klíčová slova poradenství"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:280
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:308
 msgid "Package Provides Name"
 msgstr "Balíček poskytuje název"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:290
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:320
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:150
 msgid "Provides Name"
 msgstr "Poskytuje název"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:306
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:338
 #: ../html/src/manager/content-management/shared/business/filters.enum.ts:228
 msgid "Number"
 msgstr ""
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:328
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:362
 #: ../html/src/manager/content-management/shared/components/panels/filters-project/filters-project.tsx:159
 msgid "Deny"
 msgstr "Odmítnout"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:329
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:363
 #: ../html/src/manager/content-management/shared/components/panels/filters-project/filters-project.tsx:179
 msgid "Allow"
 msgstr "Povolit"
 
-#: ../html/src/manager/content-management/list-filters/filter-form.tsx:331
+#: ../html/src/manager/content-management/list-filters/filter-form.tsx:365
 msgid "Rule"
 msgstr "Pravidlo"
 
