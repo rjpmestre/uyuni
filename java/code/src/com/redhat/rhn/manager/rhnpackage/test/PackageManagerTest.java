@@ -48,7 +48,7 @@ import com.redhat.rhn.domain.rhnpackage.test.PackageNameTest;
 import com.redhat.rhn.domain.rhnpackage.test.PackageTest;
 import com.redhat.rhn.domain.role.RoleFactory;
 import com.redhat.rhn.domain.rpm.SourceRpm;
-import com.redhat.rhn.domain.rpm.SourceRpmTest;
+import com.redhat.rhn.domain.rpm.test.SourceRpmTest;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.test.ServerFactoryTest;
 import com.redhat.rhn.domain.user.User;
@@ -662,8 +662,8 @@ public class PackageManagerTest extends BaseTestCaseWithUser {
         SourceRpm alpha = SourceRpmTest.createTestSourceRpm();
         SourceRpm omega = SourceRpmTest.createTestSourceRpm();
         PackageSource alphaSource = PackageTest.createTestPackageSource(alpha, user.getOrg());
-        TestUtils.persist(alphaSource);
-        TestUtils.persist(PackageTest.createTestPackageSource(omega, user.getOrg()));
+        TestUtils.saveAndFlush(alphaSource);
+        TestUtils.saveAndFlush(PackageTest.createTestPackageSource(omega, user.getOrg()));
 
         PageControl pc = new PageControl();
         pc.setStart(1);
