@@ -1265,6 +1265,10 @@ public class PackageManager extends BaseManager {
             if (List.of("provider", "channels").contains(pc.getSortColumn())) {
                 pc.setSortColumn(null);
             }
+            // NVREA is an alias, which WHERE clauses cannot use
+            if ("nvrea".equals(pc.getFilterColumn())) {
+                pc.setFilterColumn("SRPM.name");
+            }
             return new PagedSqlQueryBuilder("PS.id")
                     .select("PS.id AS ID, " +
                             "SRPM.name AS NVREA, " +
@@ -1314,6 +1318,10 @@ public class PackageManager extends BaseManager {
             if ("provider".equals(pc.getSortColumn())) {
                 pc.setSortColumn(null);
             }
+            // NVREA is an alias, which WHERE clauses cannot use
+            if ("nvrea".equals(pc.getFilterColumn())) {
+                pc.setFilterColumn("SRPM.name");
+            }
             return new PagedSqlQueryBuilder("PS.id")
                     .select("PS.id AS ID, " +
                             "SRPM.name AS NVREA, " +
@@ -1359,6 +1367,10 @@ public class PackageManager extends BaseManager {
         if (source) {
             if (List.of("provider", "channels").contains(pc.getSortColumn())) {
                 pc.setSortColumn(null);
+            }
+            // NVREA is an alias, which WHERE clauses cannot use
+            if ("nvrea".equals(pc.getFilterColumn())) {
+                pc.setFilterColumn("SRPM.name");
             }
             return new PagedSqlQueryBuilder("PS.id")
                     .select("PS.id AS ID, " +
