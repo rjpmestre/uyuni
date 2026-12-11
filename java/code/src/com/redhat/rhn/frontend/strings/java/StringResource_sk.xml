@@ -12140,6 +12140,10 @@ Ak chcete túto situáciu napraviť, pridajte prihlasovacie údaje SCC &lt;a hre
         <source>...and {0} more entries</source>
         <target state="translated">...a {0} ďalších záznamov</target>
       </trans-unit>
-    </body>
+    <trans-unit id="contentmanagement.filter_value_too_long" xml:space="preserve">
+        <source>Filter value must not exceed 128 characters</source>
+      <target state="new"/>
+  </trans-unit>
+       </body>
   </file>
 </xliff>

@@ -12135,6 +12135,10 @@ To amend this situation, please add SCC credentials &lt;a href="/rhn/admin/setup
         <source>...and {0} more entries</source>
       <target state="new"/>
   </trans-unit>
-      </body>
+      <trans-unit id="contentmanagement.filter_value_too_long" xml:space="preserve">
+        <source>Filter value must not exceed 128 characters</source>
+      <target state="new"/>
+  </trans-unit>
+       </body>
   </file>
 </xliff>
