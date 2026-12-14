@@ -45,6 +45,14 @@ Then(/^the current path is "([^"]*)"$/) do |arg1|
   raise ScriptError, "Path #{current_path} different than #{arg1}" unless current_path == arg1
 end
 
+Then(/^I should be redirected to the Image List page$/) do
+  on_image_list = page.has_current_path?('/rhn/manager/cm/images', wait: DEFAULT_TIMEOUT)
+  raise ScriptError, "Expected the Image List, but the current path is #{current_path}" unless on_image_list
+
+  rendered = page.has_css?('#reload', wait: DEFAULT_TIMEOUT)
+  raise ScriptError, 'The Image List page was reached but did not render' unless rendered
+end
+
 When(/^I wait until I see "([^"]*)" text$/) do |text|
   raise ScriptError, "Text '#{text}' not found" unless check_text?(text, timeout: DEFAULT_TIMEOUT)
 end
