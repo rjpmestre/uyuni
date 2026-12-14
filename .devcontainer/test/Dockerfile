@@ -25,12 +25,6 @@ RUN zypper ref -f && \
       libxslt-devel \
       mozilla-nss-tools \
       postgresql14-devel \
-      twopence \
-      python-twopence \
-      twopence-devel \
-      twopence-shell-client \
-      twopence-test-server \
-      rubygem-twopence \
       chromium \
       chromedriver \
       npm \
