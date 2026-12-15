@@ -15,7 +15,7 @@ Feature: Bootstrap a SL Micro 6.1 Salt minion on peripheral2
     And I reboot the "slmicro61_minion" host through SSH, waiting until it comes back
 
   Scenario: Log in as admin user
-    Given I am authorized for the "Admin" section on "peripheral2"
+    Given I am authorized for the "Admin" section on peripheral2
 
   Scenario: Bootstrap a SL Micro 6.1 minion on peripheral2
     When I follow the left menu "Systems > Bootstrapping"
