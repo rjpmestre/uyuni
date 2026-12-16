@@ -11,10 +11,10 @@
         <dependency org="manager-51" name="cglib" rev="3.3.0" />
         <dependency org="manager-51" name="classmate" rev="1.5.1" />
         <dependency org="manager-51" name="javax.mail" rev="1.6.2" />
-        <dependency org="manager-51" name="client" rev="2.1" />
-        <dependency org="manager-51" name="common" rev="2.1" />
-        <dependency org="manager-51" name="stringprep" rev="1.1" />
-        <dependency org="manager-51" name="saslprep" rev="1.1" />
+        <dependency org="manager-51" name="scram-client" rev="3.2" />
+        <dependency org="manager-51" name="scram-common" rev="3.2" />
+        <dependency org="manager-51" name="stringprep" rev="2.2" />
+        <dependency org="manager-51" name="saslprep" rev="2.2" />
         <dependency org="manager-51" name="commons-beanutils" rev="1.11.0" />
         <dependency org="manager-51" name="commons-cli" rev="1.9.0" />
         <dependency org="manager-51" name="commons-codec" rev="1.22.0" />
@@ -71,7 +71,7 @@
         <dependency org="manager-51" name="netty-transport-native-unix-common" rev="4.1.140" />
         <dependency org="manager-51" name="oro" rev="2.0.8" />
         <dependency org="manager-51" name="pgjdbc-ng" rev="0.8.7" />
-        <dependency org="manager-51" name="postgresql-jdbc" rev="42.2.25" />
+        <dependency org="manager-51" name="postgresql-jdbc" rev="42.7.15" />
         <dependency org="manager-51" name="quartz" rev="2.3.0" />
         <dependency org="manager-51" name="redstone-xmlrpc" rev="1.1_20071120" />
         <dependency org="manager-51" name="redstone-xmlrpc-client" rev="1.1_20071120" />

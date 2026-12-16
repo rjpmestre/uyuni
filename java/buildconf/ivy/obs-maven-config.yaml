@@ -215,24 +215,24 @@ artifacts:
   - artifact: netty-transport-native-unix-common-linux-x86_64
     package: netty
     repository: 15_SP2_Update
-  - artifact: client
+  - artifact: scram-client
     package: ongres-scram-client
-    repository: 15_SP4_GA
-  - artifact: common
+    repository: 15_SP4_Update
+  - artifact: scram-common
     package: ongres-scram
-    repository: 15_SP4_GA
+    repository: 15_SP4_Update
   - artifact: stringprep
     package: ongres-stringprep
-    repository: 15_SP4_GA
+    repository: 15_SP4_Update
   - artifact: saslprep
-    package: ongres-stringprep-saslprep
-    repository: 15_SP4_GA
+    package: ongres-stringprep
+    repository: 15_SP4_Update
   - artifact: oro
     repository: 15_SP2_Update
   - artifact: pgjdbc-ng
     repository: 51_GA
   - artifact: postgresql-jdbc
-    repository: 15_SP4_GA
+    repository: 15_SP4_Update
   - artifact: quartz
     repository: 51_GA
   - artifact: redstone-xmlrpc
