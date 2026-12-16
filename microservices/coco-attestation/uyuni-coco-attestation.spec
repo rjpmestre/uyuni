@@ -108,7 +108,7 @@ install -p -m 644 attestation-core/src/package/daemon.conf %{buildroot}%{_datadi
 install -p -m 644 attestation-core/src/package/log4j2.xml %{buildroot}%{_datadir}/coco-attestation/classes
 
 # Create links for the jars
-build-jar-repository -s -p %{buildroot}%{_datadir}/coco-attestation/lib uyuni-java-common/uyuni-common log4j/log4j-api log4j/log4j-core ongres-scram ongres-stringprep postgresql-jdbc ognl/ognl javassist mybatis mchange-commons c3p0
+build-jar-repository -s -p %{buildroot}%{_datadir}/coco-attestation/lib uyuni-java-common/uyuni-common log4j/log4j-api log4j/log4j-core ongres-scram/scram-common ongres-scram/scram-client ongres-stringprep postgresql-jdbc ognl/ognl javassist mybatis mchange-commons c3p0
 
 # Link all the attestation jars built and installed by maven
 ln -s -f -r %{buildroot}%{_javadir}/uyuni-coco-attestation/*.jar %{buildroot}%{_datadir}/coco-attestation/lib
