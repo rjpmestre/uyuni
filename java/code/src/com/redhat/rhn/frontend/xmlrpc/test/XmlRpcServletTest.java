@@ -71,8 +71,8 @@ public class XmlRpcServletTest extends MockObjectTestCase {
             will(returnValue("porsche.devel.redhat.com"));
             atLeast(1).of(mockreq).getLocalName();
             will(returnValue("foo.devel.redhat.com"));
-            atLeast(1).of(mockreq).getProtocol();
-            will(returnValue("http"));
+            atLeast(1).of(mockreq).isSecure();
+            will(returnValue(false));
             atLeast(1).of(mockresp).getWriter();
             will(returnValue(pw));
             atLeast(1).of(mockresp).setContentType("text/xml");
