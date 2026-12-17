@@ -1,0 +1,2 @@
+- Fix system.listSystemEvents failing with ClassCastException
+  when a state apply result contains a salt-call error (bsc#1295809)
