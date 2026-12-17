@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Thu Dec 17 13:53:18 CET 2026 - antonio.garofalo@suse.com
+
+- version 5.1.37-0
+  * Fix websocket connections failing with HTTP 404 after the Tomcat
+    update (bsc#1296258)
+
+-------------------------------------------------------------------
 Mon Nov 30 17:12:46 CET 2026 - antonio.garofalo@suse.com
 
 - version 5.1.36-0
