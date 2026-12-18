@@ -16,6 +16,7 @@
 package com.suse.manager.matcher;
 
 import com.redhat.rhn.common.hibernate.HibernateFactory;
+import com.redhat.rhn.domain.channel.ChannelFamily;
 import com.redhat.rhn.domain.credentials.RemoteCredentials;
 import com.redhat.rhn.domain.matcher.MatcherRunData;
 import com.redhat.rhn.domain.matcher.MatcherRunDataFactory;
@@ -56,6 +57,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -218,12 +220,30 @@ public class MatcherJsonIO {
             .collect(Collectors.toSet());
     }
 
+    private static final Set<String> UNSUPPORTED_PRODUCT_CHANNEL_FAMILIES = Set.of(
+            "RANCHER-X86",
+            "APPCO",
+            "RKE2-X86",
+            "K3S-X86",
+            "OBSERVABILITY"
+    );
+
+    private boolean keepProductsWithSupportedChannelFamilies(SUSEProduct productIn) {
+        ChannelFamily channelFamily = productIn.getChannelFamily();
+        if (null == channelFamily) {
+            return true;
+        }
+
+        return (!UNSUPPORTED_PRODUCT_CHANNEL_FAMILIES.contains(channelFamily.getLabel()));
+    }
+
     /**
      * @return an object representation of the JSON input for the matcher
      * about SUSE products on this Server
      */
     public List<ProductJson> getJsonProducts() {
         return SUSEProductFactory.findAllSUSEProducts().stream()
+                .filter(this::keepProductsWithSupportedChannelFamilies)
                 .map(p -> new ProductJson(
                         p.getProductId(),
                         p.getFriendlyName(),
@@ -231,6 +251,16 @@ public class MatcherJsonIO {
                         p.isBase(),
                         p.getFree()))
                 .collect(Collectors.toList());
+    }
+
+    private Set<SUSEProduct> getSubscriptionProductsWithSupportedChannelFamilies(SCCSubscription subscription) {
+        if (null == subscription) {
+            return Set.of();
+        }
+
+        return subscription.getProducts().stream()
+                .filter(this::keepProductsWithSupportedChannelFamilies)
+                .collect(Collectors.toSet());
     }
 
     /**
@@ -244,6 +274,12 @@ public class MatcherJsonIO {
                 RemoteCredentials credentials = Optional.ofNullable(order.getCredentials())
                     .flatMap(cr -> cr.castAs(RemoteCredentials.class))
                     .orElse(null);
+
+                Set<SUSEProduct> filteredProducts = getSubscriptionProductsWithSupportedChannelFamilies(subscription);
+                if ((null != subscription) && (filteredProducts.isEmpty())) {
+                    return null;
+                }
+
                 return new SubscriptionJson(
                     order.getSccId(),
                     order.getSku(),
@@ -252,13 +288,13 @@ public class MatcherJsonIO {
                     order.getStartDate(),
                     order.getEndDate(),
                     credentials == null ? "extFile" : credentials.getUsername(),
-                    subscription == null ? new HashSet<>() :
-                        subscription.getProducts().stream()
-                                // we want to merge the unlimited virtual products with the single ones
-                                .map(i -> lifecycleProductsTranslation.getOrDefault(i.getProductId(), i.getProductId()))
-                                .collect(Collectors.toSet())
+                    filteredProducts.stream()
+                            // we want to merge the unlimited virtual products with the single ones
+                            .map(i -> lifecycleProductsTranslation.getOrDefault(i.getProductId(), i.getProductId()))
+                            .collect(Collectors.toSet())
                 );
             })
+            .filter(Objects::nonNull)
             .collect(Collectors.toList());
     }
 
