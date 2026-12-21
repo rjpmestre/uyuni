@@ -64,6 +64,16 @@ public class RhnHttpServletRequestTest extends MockObjectTestCase {
     }
 
     /**
+     * The protocol must not be replaced by the scheme, Tomcat needs HTTP/1.1 for websockets.
+     */
+    @Test
+    public void testProtocolIsNotRewritten() {
+        mockRequest.setupGetProtocol("HTTP/1.1");
+        mockRequest.setupIsSecure(true);
+        assertEquals("HTTP/1.1", request.getProtocol());
+    }
+
+    /**
      *
      */
     @Test
