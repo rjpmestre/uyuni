@@ -754,19 +754,30 @@ public class HardwareMapper {
                     .lookupVirtualInstanceByUuid(virtUuid);
             }
 
+            VirtualInstance own = VirtualInstanceFactory.getInstance().lookupByGuestId(server.getId());
+            if (own != null && virtualInstances.stream().noneMatch(vi -> vi.getId().equals(own.getId()))) {
+                // the uuid is held by other instances: free it so the guest's own instance is re-keyed below
+                virtualInstances.stream().map(VirtualInstance::getHostSystem).filter(Objects::nonNull)
+                        .findFirst().ifPresent(host -> {
+                            Optional.ofNullable(own.getHostSystem()).ifPresent(old -> old.removeGuest(own));
+                            host.addGuest(own);
+                        });
+                virtualInstances.forEach(VirtualInstanceFactory.getInstance()::deleteVirtualInstanceOnly);
+                virtualInstances = List.of();
+            }
+
             if (virtualInstances.isEmpty()) {
                 // For some reason, the uuid of the VM may have changed.
                 // Check if we already have a VM with the same virtual_system_id.
-                VirtualInstance virtualInstance = VirtualInstanceFactory.getInstance().lookupByGuestId(server.getId());
-                if (virtualInstance == null) {
+                if (own == null) {
                     VirtualInstanceManager.addGuestVirtualInstance(
                             virtUuid, server.getName(), type,
                             VirtualInstanceFactory.getInstance().getRunningState(),
                             null, server, vCPUs, memory);
                 }
                 else {
-                    virtualInstance.setUuid(virtUuid);
-                    updateVirtualInstance(vCPUs, memory, virtType, virtualInstance);
+                    own.setUuid(virtUuid);
+                    updateVirtualInstance(vCPUs, memory, virtType, own);
                 }
             }
             else {

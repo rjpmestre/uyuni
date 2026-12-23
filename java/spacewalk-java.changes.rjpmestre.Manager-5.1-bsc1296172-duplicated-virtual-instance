@@ -1,0 +1,2 @@
+- Prevent a hardware refresh from creating a second virtual instance
+  for a guest (bsc#1296172)

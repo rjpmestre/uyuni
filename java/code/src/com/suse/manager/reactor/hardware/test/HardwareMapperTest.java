@@ -14,23 +14,33 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import com.redhat.rhn.common.hibernate.HibernateFactory;
 import com.redhat.rhn.domain.server.MinionServer;
+import com.redhat.rhn.domain.server.MinionServerFactory;
 import com.redhat.rhn.domain.server.Server;
 import com.redhat.rhn.domain.server.ServerFactory;
+import com.redhat.rhn.domain.server.VirtualInstance;
+import com.redhat.rhn.domain.server.VirtualInstanceFactory;
+import com.redhat.rhn.domain.server.VirtualInstanceType;
 import com.redhat.rhn.domain.server.test.MinionServerFactoryTest;
+import com.redhat.rhn.manager.system.VirtualInstanceManager;
 import com.redhat.rhn.testing.BaseTestCaseWithUser;
+import com.redhat.rhn.testing.ServerTestUtils;
+import com.redhat.rhn.testing.TestUtils;
 
 import com.suse.manager.reactor.hardware.HardwareMapper;
 import com.suse.manager.reactor.utils.ValueMap;
 import com.suse.manager.webui.services.SaltGrains;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Stream;
 
 
@@ -299,6 +309,71 @@ public class HardwareMapperTest extends BaseTestCaseWithUser {
 
         assertComputeS390ServerFamily(expectedFamily, hwMapper, readValuesOutput);
         assertHostS390ServerFamily(expectedName, hwMapper, readValuesOutput, digitalServerId);
+    }
+
+    /**
+     * A guest that already has a virtual instance reports a uuid owned by another virtual instance:
+     * it must still end up with a single virtual instance.
+     */
+    @Test
+    public void testMapVirtualizationInfoWhenUuidBelongsToAnotherInstanceThenReusesGuestInstance() {
+        // Arrange
+        String uuidb = "uuidb";
+        VirtualInstanceFactory viFactory = VirtualInstanceFactory.getInstance();
+        VirtualInstanceType viType = viFactory.getFullyVirtType();
+        MinionServer guest = MinionServerFactoryTest.createTestMinionServer(user);
+
+        VirtualInstanceManager.addGuestVirtualInstance("uuida", "vm", viType, viFactory.getRunningState(),
+                null, guest, 1, 1024);
+        VirtualInstanceManager.addGuestVirtualInstance(uuidb, "vm", viType, viFactory.getRunningState(),
+                null, null, 1, 1024);
+        clearSession();
+        MinionServer reloadedGuest = MinionServerFactory.lookupById(guest.getId()).orElseThrow();
+        Map<String, Object> grains = Map.of("virtual", "kvm", "virtual_subtype", "", "uuid", uuidb);
+
+        // Act
+        new HardwareMapper(reloadedGuest, new ValueMap(grains)).mapVirtualizationInfo(Optional.empty());
+        clearSession();
+
+        // Assert
+        Number rows = (Number) HibernateFactory.getSession()
+                .createNativeQuery("SELECT count(*) FROM rhnVirtualInstance WHERE virtual_system_id = :sid")
+                .setParameter("sid", guest.getId())
+                .getSingleResult();
+        assertEquals(1, rows.intValue());
+    }
+
+    /**
+     * Same scenario as
+     * {@link #testMapVirtualizationInfoWhenUuidBelongsToAnotherInstanceThenReusesGuestInstance()},
+     * but the virtual instance owning the reported uuid has a host: that instance is removed to free
+     * the uuid, so its host must move to the reused guest virtual instance.
+     */
+    @Test
+    public void testMapVirtualizationInfoWhenUuidOwnerHasHostThenGuestInstanceTakesHost() throws Exception {
+        // Arrange
+        String uuidb = "uuidb";
+        VirtualInstanceFactory viFactory = VirtualInstanceFactory.getInstance();
+        VirtualInstanceType viType = viFactory.getFullyVirtType();
+        MinionServer guest = MinionServerFactoryTest.createTestMinionServer(user);
+        Server host = ServerTestUtils.createForeignSystem(user, "host-" + TestUtils.randomString());
+
+        VirtualInstanceManager.addGuestVirtualInstance("uuida", "vm", viType, viFactory.getRunningState(),
+                null, guest, 1, 1024);
+        VirtualInstanceManager.addGuestVirtualInstance(uuidb, "vm", viType, viFactory.getRunningState(),
+                host, null, 1, 1024);
+        clearSession();
+        MinionServer reloadedGuest = MinionServerFactory.lookupById(guest.getId()).orElseThrow();
+        Map<String, Object> grains = Map.of("virtual", "kvm", "virtual_subtype", "", "uuid", uuidb);
+
+        // Act
+        new HardwareMapper(reloadedGuest, new ValueMap(grains)).mapVirtualizationInfo(Optional.empty());
+        clearSession();
+
+        // Assert
+        VirtualInstance instance = viFactory.lookupByGuestId(guest.getId());
+        assertEquals(uuidb, instance.getUuid());
+        assertEquals(host.getId(), instance.getHostSystem().getId());
     }
 
 }
